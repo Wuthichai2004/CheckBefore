@@ -85,8 +85,11 @@ class DatabaseSeeder extends Seeder
 
         $schoolA = School::firstOrCreate(
             ['name' => 'โรงเรียนสอนขับรถปลอดภัย'],
-            ['is_active' => true]
+            ['logo_path' => 'images/school-driver-logo.webp', 'is_active' => true]
         );
+        if (! $schoolA->logo_path) {
+            $schoolA->update(['logo_path' => 'images/school-driver-logo.webp']);
+        }
 
         $branchA1 = Branch::withoutGlobalScopes()->firstOrCreate(
             ['school_id' => $schoolA->id, 'name' => 'สาขาลาดพร้าว'],

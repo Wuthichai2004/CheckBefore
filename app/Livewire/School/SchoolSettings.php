@@ -33,7 +33,7 @@ class SchoolSettings extends Component
         $data = ['name' => $this->name];
 
         if ($this->logo) {
-            if ($school->logo_path) {
+            if ($school->logo_path && ! str_starts_with($school->logo_path, 'images/')) {
                 Storage::disk('public')->delete($school->logo_path);
             }
             $data['logo_path'] = $this->logo->store('school-logos', 'public');
@@ -50,7 +50,9 @@ class SchoolSettings extends Component
     {
         $school = Auth::user()->school;
         if ($school->logo_path) {
-            Storage::disk('public')->delete($school->logo_path);
+            if (! str_starts_with($school->logo_path, 'images/')) {
+                Storage::disk('public')->delete($school->logo_path);
+            }
             $school->update(['logo_path' => null]);
         }
         $this->currentLogo = null;

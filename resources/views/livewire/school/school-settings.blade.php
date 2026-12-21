@@ -40,7 +40,7 @@
                                 </div>
                             @elseif ($currentLogo)
                                 <div class="mt-3 d-flex flex-wrap align-items-center gap-3">
-                                    <img src="{{ asset('storage/'.$currentLogo) }}" data-lightbox alt="โลโก้ปัจจุบัน" class="border rounded-3 p-2 bg-white" style="max-height: 110px; cursor: zoom-in">
+                                    <img src="{{ \App\Models\School::resolveLogoUrl($currentLogo) }}" data-lightbox alt="โลโก้ปัจจุบัน" class="border rounded-3 p-2 bg-white" style="max-height: 110px; cursor: zoom-in">
                                     <button type="button" wire:click="removeLogo" wire:confirm="ต้องการลบโลโก้โรงเรียนใช่หรือไม่?"
                                             wire:loading.attr="disabled" wire:target="removeLogo"
                                             class="btn btn-outline-danger btn-touch px-3">

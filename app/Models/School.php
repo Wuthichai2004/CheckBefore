@@ -39,8 +39,21 @@ class School extends Model
         return $this->hasMany(Inspection::class);
     }
 
+    public static function resolveLogoUrl(?string $path): ?string
+    {
+        if (! $path) {
+            return null;
+        }
+
+        if (str_starts_with($path, 'images/')) {
+            return asset($path);
+        }
+
+        return asset('storage/'.$path);
+    }
+
     public function logoUrl(): ?string
     {
-        return $this->logo_path ? asset('storage/'.$this->logo_path) : null;
+        return static::resolveLogoUrl($this->logo_path);
     }
 }
