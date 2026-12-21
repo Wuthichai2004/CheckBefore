@@ -2,7 +2,7 @@
     <x-ui.page-header :title="$meta['title']" :subtitle="$meta['subtitle']" icon="bi-people">
         <x-slot:actions>
             <button wire:click="create" class="btn btn-primary btn-touch px-3">
-                <i class="bi bi-person-plus me-1"></i>{{ $meta['add'] }}
+                <i class="bi bi-person-plus"></i>{{ $meta['add'] }}
             </button>
         </x-slot:actions>
     </x-ui.page-header>
@@ -20,7 +20,7 @@
                 </div>
                 @if ($role === 'school-admin')
                     <div class="col-md-5">
-                        <select wire:model.live="filterScopeId" class="form-select">
+                        <select wire:model.live="filterScopeId" class="form-select" aria-label="กรองตามโรงเรียน">
                             <option value="">ทุกโรงเรียน</option>
                             @foreach ($schools as $school)
                                 <option value="{{ $school->id }}">{{ $school->name }}</option>
@@ -29,7 +29,7 @@
                     </div>
                 @elseif ($role === 'branch-admin')
                     <div class="col-md-5">
-                        <select wire:model.live="filterScopeId" class="form-select">
+                        <select wire:model.live="filterScopeId" class="form-select" aria-label="กรองตามสาขา">
                             <option value="">ทุกสาขา</option>
                             @foreach ($branches as $branch)
                                 <option value="{{ $branch->id }}">{{ $branch->name }}</option>
@@ -63,7 +63,7 @@
                         <tr>
                             <td>
                                 <div class="d-flex align-items-center gap-2">
-                                    <span class="cb-avatar cb-avatar-sm">{{ mb_strtoupper(mb_substr($user->name, 0, 1)) }}</span>
+                                    <span class="cb-avatar cb-avatar-sm cb-avatar-neutral">{{ mb_strtoupper(mb_substr($user->name, 0, 1)) }}</span>
                                     <span class="fw-semibold">{{ $user->name }}</span>
                                 </div>
                             </td>
@@ -82,12 +82,15 @@
                             @endif
                             <td class="text-center"><x-ui.status-badge :active="$user->is_active" /></td>
                             <td class="text-end text-nowrap">
-                                <button wire:click="edit({{ $user->id }})" class="btn btn-sm btn-outline-primary">
-                                    <i class="bi bi-pencil me-1"></i>แก้ไข
-                                </button>
-                                <button wire:click="toggleActive({{ $user->id }})" class="btn btn-sm {{ $user->is_active ? 'btn-light' : 'btn-outline-success' }}">
-                                    {{ $user->is_active ? 'ปิดใช้งาน' : 'เปิดใช้งาน' }}
-                                </button>
+                                <div class="cb-action-group">
+                                    <button wire:click="edit({{ $user->id }})" wire:loading.attr="disabled" wire:target="edit({{ $user->id }})" class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-pencil"></i>แก้ไข
+                                    </button>
+                                    <button wire:click="toggleActive({{ $user->id }})" wire:loading.attr="disabled" wire:target="toggleActive({{ $user->id }})"
+                                            class="btn btn-sm {{ $user->is_active ? 'btn-light' : 'btn-outline-success' }}">
+                                        {{ $user->is_active ? 'ปิดใช้งาน' : 'เปิดใช้งาน' }}
+                                    </button>
+                                </div>
                             </td>
                         </tr>
                     @empty
@@ -104,7 +107,7 @@
                 <div class="cb-mobile-card">
                     <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
                         <div class="d-flex align-items-center gap-2 min-w-0">
-                            <span class="cb-avatar cb-avatar-sm">{{ mb_strtoupper(mb_substr($user->name, 0, 1)) }}</span>
+                            <span class="cb-avatar cb-avatar-sm cb-avatar-neutral">{{ mb_strtoupper(mb_substr($user->name, 0, 1)) }}</span>
                             <div class="min-w-0">
                                 <div class="fw-bold text-truncate">{{ $user->name }}</div>
                                 <div class="small text-muted font-monospace">{{ $user->username }}</div>
@@ -123,11 +126,12 @@
                         <div class="small text-muted mb-2"><i class="bi bi-shop me-1"></i>{{ $user->branch->name }}</div>
                     @endif
 
-                    <div class="d-flex gap-2 mt-2">
-                        <button wire:click="edit({{ $user->id }})" class="btn btn-sm btn-outline-primary flex-grow-1">
-                            <i class="bi bi-pencil me-1"></i>แก้ไข
+                    <div class="cb-mobile-actions mt-3">
+                        <button wire:click="edit({{ $user->id }})" wire:loading.attr="disabled" wire:target="edit({{ $user->id }})" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-pencil"></i>แก้ไข
                         </button>
-                        <button wire:click="toggleActive({{ $user->id }})" class="btn btn-sm {{ $user->is_active ? 'btn-light' : 'btn-outline-success' }} flex-grow-1">
+                        <button wire:click="toggleActive({{ $user->id }})" wire:loading.attr="disabled" wire:target="toggleActive({{ $user->id }})"
+                                class="btn btn-sm {{ $user->is_active ? 'btn-light' : 'btn-outline-success' }}">
                             {{ $user->is_active ? 'ปิดใช้งาน' : 'เปิดใช้งาน' }}
                         </button>
                     </div>
@@ -147,8 +151,8 @@
             <div class="modal-body">
                 @if ($role === 'school-admin')
                     <div class="mb-3">
-                        <label class="form-label fw-semibold">โรงเรียน <span class="text-danger">*</span></label>
-                        <select wire:model="school_id" class="form-select @error('school_id') is-invalid @enderror" required>
+                        <label for="userSchoolId" class="form-label fw-semibold">โรงเรียน <span class="text-danger">*</span></label>
+                        <select id="userSchoolId" wire:model="school_id" class="form-select @error('school_id') is-invalid @enderror" required>
                             <option value="">-- เลือกโรงเรียน --</option>
                             @foreach ($schools as $school)
                                 <option value="{{ $school->id }}">{{ $school->name }}</option>
@@ -158,8 +162,8 @@
                     </div>
                 @elseif ($role === 'branch-admin')
                     <div class="mb-3">
-                        <label class="form-label fw-semibold">สาขา <span class="text-danger">*</span></label>
-                        <select wire:model="branch_id" class="form-select @error('branch_id') is-invalid @enderror" required>
+                        <label for="userBranchId" class="form-label fw-semibold">สาขา <span class="text-danger">*</span></label>
+                        <select id="userBranchId" wire:model="branch_id" class="form-select @error('branch_id') is-invalid @enderror" required>
                             <option value="">-- เลือกสาขา --</option>
                             @foreach ($branches as $branch)
                                 <option value="{{ $branch->id }}">{{ $branch->name }}</option>
@@ -170,30 +174,35 @@
                 @endif
 
                 <div class="mb-3">
-                    <label class="form-label fw-semibold">ชื่อ-นามสกุล <span class="text-danger">*</span></label>
-                    <input wire:model="name" type="text" class="form-control @error('name') is-invalid @enderror" required>
+                    <label for="userFullName" class="form-label fw-semibold">ชื่อ-นามสกุล <span class="text-danger">*</span></label>
+                    <input id="userFullName" wire:model="name" type="text" class="form-control @error('name') is-invalid @enderror" required>
                     @error('name')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label fw-semibold">Username <span class="text-danger">*</span></label>
-                    <input wire:model="username" type="text" class="form-control @error('username') is-invalid @enderror" placeholder="ภาษาอังกฤษ ตัวเลข - หรือ _" required>
+                    <label for="userUsername" class="form-label fw-semibold">Username <span class="text-danger">*</span></label>
+                    <input id="userUsername" wire:model="username" type="text" class="form-control @error('username') is-invalid @enderror" required>
                     @error('username')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label fw-semibold">เบอร์โทรศัพท์</label>
-                    <input wire:model="phone" type="tel" inputmode="tel" class="form-control @error('phone') is-invalid @enderror" placeholder="เช่น 0812345678 (ใช้รับ OTP ลืมรหัสผ่าน)">
+                    <label for="userPhone" class="form-label fw-semibold">เบอร์โทรศัพท์</label>
+                    <input id="userPhone" wire:model="phone" type="tel" inputmode="tel" class="form-control @error('phone') is-invalid @enderror">
                     @error('phone')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label fw-semibold">
+                <div class="mb-3" x-data="{ show: false }">
+                    <label for="userPassword" class="form-label fw-semibold">
                         รหัสผ่าน @if (! $editingId)<span class="text-danger">*</span>@endif
                     </label>
-                    <input wire:model="password" type="password" class="form-control @error('password') is-invalid @enderror"
-                           placeholder="{{ $editingId ? 'เว้นว่างไว้หากไม่ต้องการเปลี่ยน' : 'อย่างน้อย 8 ตัวอักษร' }}" {{ $editingId ? '' : 'required' }}>
-                    @error('password')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                    <div class="input-group">
+                        <input id="userPassword" wire:model="password" :type="show ? 'text' : 'password'" class="form-control @error('password') is-invalid @enderror"
+                               @if ($editingId) placeholder="เว้นว่างไว้หากไม่ต้องการเปลี่ยน" @endif {{ $editingId ? '' : 'required' }}>
+                        <button class="btn btn-light" type="button" @click="show = !show" tabindex="-1" aria-label="แสดง/ซ่อนรหัสผ่าน">
+                            <i class="bi" :class="show ? 'bi-eye-slash' : 'bi-eye'"></i>
+                        </button>
+                    </div>
+                    @error('password')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
                 </div>
 
                 <div class="form-check form-switch">
@@ -203,7 +212,10 @@
             </div>
             <div class="modal-footer">
                 <button type="button" wire:click="closeModal" class="btn btn-light">ยกเลิก</button>
-                <button type="submit" class="btn btn-primary px-4">บันทึก</button>
+                <button type="submit" class="btn btn-primary px-4" wire:loading.attr="disabled" wire:target="save">
+                    <span wire:loading.remove wire:target="save">บันทึก</span>
+                    <span wire:loading wire:target="save"><span class="spinner-border spinner-border-sm me-1"></span>กำลังบันทึก...</span>
+                </button>
             </div>
         </form>
     </x-ui.modal>

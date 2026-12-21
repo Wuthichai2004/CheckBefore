@@ -7,7 +7,7 @@
 @endphp
 
 @role('super-admin')
-    {!! $link('admin.dashboard', 'bi-speedometer2', 'Dashboard ภาพรวม') !!}
+    {!! $link('admin.dashboard', 'bi-speedometer2', 'Dashboard') !!}
     <div class="nav-section">จัดการระบบ</div>
     {!! $link('admin.schools', 'bi-building', 'โรงเรียน') !!}
     {!! $link('users.index', 'bi-person-badge', 'บัญชี School Admin') !!}
@@ -15,7 +15,7 @@
 @endrole
 
 @role('school-admin')
-    {!! $link('school.dashboard', 'bi-speedometer2', 'Dashboard โรงเรียน') !!}
+    {!! $link('school.dashboard', 'bi-speedometer2', 'Dashboard') !!}
     <div class="nav-section">แบบฟอร์มตรวจ</div>
     {!! $link('forms.index', 'bi-ui-checks', 'แบบฟอร์มตรวจ', 'forms.*') !!}
     {!! $link('school.branch-forms', 'bi-diagram-3', 'กำหนดฟอร์มให้สาขา') !!}
@@ -30,7 +30,7 @@
 @endrole
 
 @role('branch-admin')
-    {!! $link('branch.dashboard', 'bi-speedometer2', 'Dashboard สาขา') !!}
+    {!! $link('branch.dashboard', 'bi-speedometer2', 'Dashboard') !!}
     <div class="nav-section">จัดการสาขา</div>
     {!! $link('branch.vehicles', 'bi-car-front', 'รถ') !!}
     {!! $link('users.index', 'bi-people', 'ผู้ตรวจ') !!}

@@ -1,14 +1,14 @@
-<div class="pb-5">
+<div>
     <x-ui.page-header :title="$form->name" subtitle="กรอกข้อมูลรถและตอบแบบตรวจให้ครบทุกข้อ" :icon="$form->vehicleTypeIcon()">
         <x-slot:actions>
-            <a href="{{ route('inspector.forms') }}" class="btn btn-light btn-touch d-inline-flex align-items-center px-3">
-                <i class="bi bi-arrow-left me-1"></i>กลับ
+            <a href="{{ route('inspector.forms') }}" class="btn btn-light btn-touch px-3">
+                <i class="bi bi-arrow-left"></i>กลับ
             </a>
         </x-slot:actions>
     </x-ui.page-header>
 
     @if ($errors->any())
-        <div class="alert alert-danger cb-alert" role="alert">
+        <div class="alert alert-danger cb-alert mb-3" role="alert">
             <div class="fw-bold mb-1"><i class="bi bi-exclamation-triangle-fill me-1"></i>กรุณาตรวจสอบข้อมูลให้ครบถ้วน</div>
             <ul class="mb-0 small">
                 @foreach ($errors->all() as $error)
@@ -20,7 +20,7 @@
 
     <form wire:submit="submit">
         <div class="card mb-3">
-            <div class="card-header bg-white py-3 d-flex align-items-center justify-content-between">
+            <div class="card-header bg-white py-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
                 <span class="cb-step-pill"><i class="bi bi-1-circle-fill"></i> ข้อมูลรถและเลขไมล์</span>
                 @if ($recommendedType)
                     <span class="badge rounded-pill bg-light text-dark border">
@@ -37,17 +37,17 @@
                                 <span class="badge rounded-pill bg-primary-subtle text-primary ms-1">เฉพาะ {{ $recommendedType }}</span>
                             @endif
                         </label>
-                        @if ($recommendedType && $allVehiclesCount > $vehicles->count())
-                            <button type="button" wire:click="$toggle('showAllVehicles')" class="btn btn-sm btn-light">
+                        @if ($recommendedType && ($showAllVehicles || $allVehiclesCount > $vehicles->count()))
+                            <button type="button" wire:click="$toggle('showAllVehicles')" wire:loading.attr="disabled" class="btn btn-sm btn-light">
                                 {{ $showAllVehicles ? 'แสดงเฉพาะ '.$recommendedType : 'แสดงรถทุกประเภท ('.$allVehiclesCount.')' }}
                             </button>
                         @endif
                     </div>
                     @if ($vehicles->isEmpty())
-                        <div class="alert alert-warning mb-0 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <div class="alert alert-warning cb-alert mb-0 d-flex flex-wrap justify-content-between align-items-center gap-2">
                             <span>ไม่พบ{{ $recommendedType && ! $showAllVehicles ? $recommendedType : 'รถ' }}ที่เปิดใช้งานในสาขานี้</span>
                             @if ($recommendedType && ! $showAllVehicles && $allVehiclesCount > 0)
-                                <button type="button" wire:click="$set('showAllVehicles', true)" class="btn btn-sm btn-outline-dark">
+                                <button type="button" wire:click="$set('showAllVehicles', true)" wire:loading.attr="disabled" class="btn btn-sm btn-light">
                                     แสดงรถทุกประเภท ({{ $allVehiclesCount }})
                                 </button>
                             @endif
@@ -62,7 +62,7 @@
                                     <input type="radio" class="btn-check" name="vehicle_id" id="veh-{{ $vehicle->id }}"
                                            value="{{ $vehicle->id }}" wire:model.live="vehicle_id">
                                     <label class="btn vehicle-option w-100 d-flex align-items-center gap-3 px-3 py-2" for="veh-{{ $vehicle->id }}">
-                                        <span class="cb-header-icon" style="width: 40px; height: 40px; font-size: 1.15rem">
+                                        <span class="cb-vehicle-icon">
                                             <i class="bi {{ $isMoto ? 'cb-icon-moto' : 'bi-car-front-fill' }}"></i>
                                         </span>
                                         <div class="min-w-0">
@@ -81,7 +81,7 @@
                     <label for="mileage" class="form-label fw-semibold">เลขไมล์ปัจจุบัน (กม.) <span class="text-danger">*</span></label>
                     <input wire:model="mileage" id="mileage" type="number" inputmode="numeric" min="0"
                            class="form-control form-control-touch @error('mileage') is-invalid @enderror"
-                           placeholder="กรอกตัวเลขเลขไมล์ เช่น 45210" required>
+                           required>
                     @error('mileage')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 </div>
             </div>
@@ -89,11 +89,11 @@
 
         @foreach ($form->categories as $catIndex => $category)
             <div class="card mb-3">
-                <div class="card-header bg-white py-3 d-flex align-items-center justify-content-between">
-                    <h2 class="h6 fw-bold mb-0 text-primary">
-                        <i class="bi bi-folder2-open me-1"></i>{{ $catIndex + 1 }}. {{ $category->name }}
+                <div class="card-header bg-white py-3 d-flex align-items-center justify-content-between gap-2">
+                    <h2 class="h6 fw-bold mb-0 text-dark">
+                        <i class="bi bi-folder2-open text-primary me-1"></i>{{ $catIndex + 1 }}. {{ $category->name }}
                     </h2>
-                    <span class="badge rounded-pill bg-light text-muted border">{{ $category->items->count() }} ข้อ</span>
+                    <span class="badge rounded-pill bg-light text-muted border flex-shrink-0 cb-stat-value">{{ $category->items->count() }} ข้อ</span>
                 </div>
                 <div class="card-body p-3">
                     @foreach ($category->items as $itemIndex => $item)
@@ -106,9 +106,9 @@
                             <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
                                 <div class="fw-bold fs-6">{{ $catIndex + 1 }}.{{ $itemIndex + 1 }} {{ $item->title }}</div>
                                 @if ($val === 'pass')
-                                    <span class="badge rounded-pill bg-success-subtle text-success">ผ่าน</span>
+                                    <span class="badge rounded-pill bg-success-subtle text-success flex-shrink-0">ผ่าน</span>
                                 @elseif ($val === 'fail')
-                                    <span class="badge rounded-pill bg-danger-subtle text-danger">ไม่ผ่าน</span>
+                                    <span class="badge rounded-pill bg-danger-subtle text-danger flex-shrink-0">ไม่ผ่าน</span>
                                 @endif
                             </div>
 
@@ -127,26 +127,26 @@
                                 <div class="col-6">
                                     <input type="radio" class="btn-check" name="result_{{ $item->id }}" id="pass-{{ $item->id }}"
                                            value="pass" wire:model.live="results.{{ $item->id }}">
-                                    <label class="btn btn-outline-success answer-btn w-100 d-flex align-items-center justify-content-center gap-2" for="pass-{{ $item->id }}">
+                                    <label class="btn btn-outline-success answer-btn w-100" for="pass-{{ $item->id }}">
                                         <i class="bi bi-check-circle-fill"></i> ผ่าน
                                     </label>
                                 </div>
                                 <div class="col-6">
                                     <input type="radio" class="btn-check" name="result_{{ $item->id }}" id="fail-{{ $item->id }}"
                                            value="fail" wire:model.live="results.{{ $item->id }}">
-                                    <label class="btn btn-outline-danger answer-btn w-100 d-flex align-items-center justify-content-center gap-2" for="fail-{{ $item->id }}">
+                                    <label class="btn btn-outline-danger answer-btn w-100" for="fail-{{ $item->id }}">
                                         <i class="bi bi-x-circle-fill"></i> ไม่ผ่าน
                                     </label>
                                 </div>
                             </div>
 
-                            <div class="row g-2">
+                            <div class="row g-2 align-items-stretch">
                                 <div class="col-12 col-md-7">
-                                    <input wire:model="itemNotes.{{ $item->id }}" type="text" class="form-control"
+                                    <input wire:model="itemNotes.{{ $item->id }}" type="text" class="form-control" style="min-height: 44px"
                                            placeholder="หมายเหตุข้อนี้ (ไม่บังคับ)">
                                 </div>
                                 <div class="col-12 col-md-5" x-data="photoUpload('photos.{{ $item->id }}', 1600)">
-                                    <label class="btn btn-light w-100 d-flex align-items-center justify-content-center gap-2 mb-0" style="min-height: 42px; cursor: pointer">
+                                    <label class="btn btn-light btn-touch w-100 mb-0" style="cursor: pointer">
                                         <i class="bi bi-camera text-primary"></i>
                                         <span>{{ ! empty($photos[$item->id]) ? 'เปลี่ยนรูปถ่าย' : 'แนบรูป / ถ่ายรูป' }}</span>
                                         <input type="file" accept="image/*" @change="pick($event)" class="d-none">
@@ -164,12 +164,14 @@
                             @if (! empty($photos[$item->id]))
                                 <div class="mt-2 d-flex align-items-center gap-2">
                                     @if (method_exists($photos[$item->id], 'isPreviewable') && $photos[$item->id]->isPreviewable())
-                                        <img src="{{ $photos[$item->id]->temporaryUrl() }}" class="thumb" alt="รูปที่แนบ">
+                                        <img src="{{ $photos[$item->id]->temporaryUrl() }}" data-lightbox class="thumb" alt="รูปที่แนบ">
                                     @else
-                                        <span class="badge bg-warning-subtle text-warning-emphasis">ไฟล์ไม่รองรับการแสดงตัวอย่าง</span>
+                                        <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis">ไฟล์ไม่รองรับการแสดงตัวอย่าง</span>
                                     @endif
-                                    <button type="button" wire:click="removePhoto({{ $item->id }})" class="btn btn-sm btn-outline-danger">
-                                        <i class="bi bi-trash me-1"></i>ลบรูป
+                                    <button type="button" wire:click="removePhoto({{ $item->id }})"
+                                            wire:loading.attr="disabled" wire:target="removePhoto({{ $item->id }})"
+                                            class="btn btn-sm btn-outline-danger">
+                                        <i class="bi bi-trash"></i>ลบรูป
                                     </button>
                                 </div>
                             @endif
@@ -179,24 +181,24 @@
             </div>
         @endforeach
 
-        <div class="card mb-4">
+        <div class="card mb-3">
             <div class="card-body p-3 p-lg-4">
                 <label for="overallNote" class="form-label fw-semibold">หมายเหตุภาพรวม (ไม่บังคับ)</label>
-                <textarea wire:model="note" id="overallNote" rows="2" class="form-control" placeholder="บันทึกอาการผิดปกติหรือหมายเหตุเพิ่มเติม"></textarea>
+                <textarea wire:model="note" id="overallNote" rows="2" class="form-control"></textarea>
             </div>
         </div>
 
         <div class="inspect-sticky">
-            <div class="d-flex justify-content-between align-items-center small mb-1">
+            <div class="d-flex justify-content-between align-items-center small mb-1 cb-stat-value">
                 <span class="fw-semibold">ความคืบหน้า: ตอบแล้ว {{ $answeredCount }} / {{ $totalItems }} ข้อ</span>
                 <span class="fw-bold {{ $answeredCount === $totalItems ? 'text-success' : 'text-primary' }}">{{ $progressPercent }}%</span>
             </div>
-            <div class="progress mb-2 rounded-pill" style="height: 8px">
+            <div class="progress mb-2 rounded-pill" style="height: 7px">
                 <div class="progress-bar {{ $answeredCount === $totalItems ? 'bg-success' : 'bg-primary' }}"
                      style="width: {{ $progressPercent }}%"></div>
             </div>
             <div class="d-grid">
-                <button type="submit" class="btn btn-primary btn-lg btn-touch fw-bold" wire:loading.attr="disabled" @disabled($vehicles->isEmpty())>
+                <button type="submit" class="btn btn-primary btn-lg btn-touch fw-bold" wire:loading.attr="disabled" wire:target="submit" @disabled($vehicles->isEmpty())>
                     <span wire:loading.remove wire:target="submit"><i class="bi bi-check2-circle me-1"></i>บันทึกผลการตรวจ</span>
                     <span wire:loading wire:target="submit"><span class="spinner-border spinner-border-sm me-1"></span>กำลังบันทึก...</span>
                 </button>

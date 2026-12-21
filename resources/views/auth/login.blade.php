@@ -28,7 +28,6 @@
                 <span class="input-group-text"><i class="bi bi-person"></i></span>
                 <input id="username" name="username" type="text" value="{{ old('username') }}"
                        class="form-control @error('username') is-invalid @enderror"
-                       placeholder="กรอกชื่อผู้ใช้"
                        autocomplete="username" autocapitalize="none" autofocus required>
             </div>
             @error('username')
@@ -42,9 +41,8 @@
                 <span class="input-group-text"><i class="bi bi-lock"></i></span>
                 <input id="password" name="password" :type="show ? 'text' : 'password'"
                        class="form-control @error('password') is-invalid @enderror"
-                       placeholder="กรอกรหัสผ่าน"
                        autocomplete="current-password" required>
-                <button class="btn btn-light border" type="button" @click="show = !show" tabindex="-1" aria-label="แสดง/ซ่อนรหัสผ่าน">
+                <button class="btn btn-light" type="button" @click="show = !show" tabindex="-1" aria-label="แสดง/ซ่อนรหัสผ่าน">
                     <i class="bi" :class="show ? 'bi-eye-slash' : 'bi-eye'"></i>
                 </button>
             </div>

@@ -13,15 +13,15 @@
                 <div class="card-body p-4">
                     <form wire:submit="save">
                         <div class="mb-3">
-                            <label class="form-label fw-semibold">ชื่อโรงเรียน <span class="text-danger">*</span></label>
-                            <input wire:model="name" type="text" class="form-control @error('name') is-invalid @enderror" required>
+                            <label for="schoolSettingName" class="form-label fw-semibold">ชื่อโรงเรียน <span class="text-danger">*</span></label>
+                            <input id="schoolSettingName" wire:model="name" type="text" class="form-control @error('name') is-invalid @enderror" required>
                             @error('name')<div class="invalid-feedback">{{ $message }}</div>@enderror
                         </div>
 
                         <div class="mb-4">
-                            <label class="form-label fw-semibold">โลโก้โรงเรียน</label>
+                            <label for="schoolSettingLogo" class="form-label fw-semibold">โลโก้โรงเรียน</label>
                             <div x-data="photoUpload('logo', 800)">
-                                <input type="file" accept="image/*" @change="pick($event)" class="form-control">
+                                <input id="schoolSettingLogo" type="file" accept="image/*" @change="pick($event)" class="form-control">
                                 <div x-show="uploading" class="small text-primary mt-1">
                                     กำลังอัปโหลด <span x-text="progress"></span>%...
                                 </div>
@@ -33,23 +33,27 @@
                             @if ($logo)
                                 <div class="mt-3">
                                     @if (method_exists($logo, 'isPreviewable') && $logo->isPreviewable())
-                                        <img src="{{ $logo->temporaryUrl() }}" alt="ตัวอย่างโลโก้" class="border rounded p-2 bg-white" style="max-height: 110px">
+                                        <img src="{{ $logo->temporaryUrl() }}" data-lightbox alt="ตัวอย่างโลโก้" class="border rounded-3 p-2 bg-white" style="max-height: 110px; cursor: zoom-in">
                                     @else
-                                        <span class="badge bg-warning-subtle text-warning-emphasis">ไฟล์นี้ไม่รองรับการแสดงตัวอย่าง</span>
+                                        <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis px-3 py-2">ไฟล์นี้ไม่รองรับการแสดงตัวอย่าง</span>
                                     @endif
                                 </div>
                             @elseif ($currentLogo)
-                                <div class="mt-3 d-flex align-items-center gap-3">
-                                    <img src="{{ asset('storage/'.$currentLogo) }}" alt="โลโก้ปัจจุบัน" class="border rounded p-2 bg-white" style="max-height: 110px">
-                                    <button type="button" wire:click="removeLogo" class="btn btn-sm btn-outline-danger">
-                                        <i class="bi bi-trash me-1"></i>ลบโลโก้
+                                <div class="mt-3 d-flex flex-wrap align-items-center gap-3">
+                                    <img src="{{ asset('storage/'.$currentLogo) }}" data-lightbox alt="โลโก้ปัจจุบัน" class="border rounded-3 p-2 bg-white" style="max-height: 110px; cursor: zoom-in">
+                                    <button type="button" wire:click="removeLogo" wire:confirm="ต้องการลบโลโก้โรงเรียนใช่หรือไม่?"
+                                            wire:loading.attr="disabled" wire:target="removeLogo"
+                                            class="btn btn-outline-danger btn-touch px-3">
+                                        <span wire:loading.remove wire:target="removeLogo"><i class="bi bi-trash me-1"></i>ลบโลโก้</span>
+                                        <span wire:loading wire:target="removeLogo"><span class="spinner-border spinner-border-sm me-1"></span>กำลังลบ...</span>
                                     </button>
                                 </div>
                             @endif
                         </div>
 
-                        <button type="submit" class="btn btn-primary btn-touch px-4" wire:loading.attr="disabled">
-                            <i class="bi bi-check-lg me-1"></i>บันทึกการตั้งค่า
+                        <button type="submit" class="btn btn-primary btn-touch px-4" wire:loading.attr="disabled" wire:target="save">
+                            <span wire:loading.remove wire:target="save"><i class="bi bi-check-lg me-1"></i>บันทึกการตั้งค่า</span>
+                            <span wire:loading wire:target="save"><span class="spinner-border spinner-border-sm me-1"></span>กำลังบันทึก...</span>
                         </button>
                     </form>
                 </div>

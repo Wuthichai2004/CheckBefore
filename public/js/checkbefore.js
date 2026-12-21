@@ -123,3 +123,49 @@ window.addEventListener('scroll-to-missing', () => {
         }
     });
 });
+
+document.addEventListener('show.bs.modal', (event) => {
+    if (event.target?.id !== 'logoutConfirmModal') {
+        return;
+    }
+    const sidebar = document.getElementById('cbSidebar');
+    if (sidebar && sidebar.classList.contains('show') && window.bootstrap?.Offcanvas) {
+        window.bootstrap.Offcanvas.getOrCreateInstance(sidebar).hide();
+    }
+});
+
+window.addEventListener('school-brand-updated', (event) => {
+    const { name, logoUrl } = event.detail || {};
+
+    if (typeof name === 'string') {
+        document.querySelectorAll('[data-brand-name]').forEach((el) => {
+            el.textContent = name;
+        });
+    }
+
+    document.querySelectorAll('[data-brand-logo-slot]').forEach((slot) => {
+        const isMobile = slot.dataset.brandLogoSlot === 'mobile';
+        slot.replaceChildren();
+
+        if (logoUrl) {
+            const img = document.createElement('img');
+            img.src = logoUrl;
+            img.alt = name || 'โลโก้โรงเรียน';
+            img.className = isMobile ? 'cb-brand-logo cb-brand-logo-sm' : 'cb-brand-logo';
+            slot.appendChild(img);
+        } else {
+            const span = document.createElement('span');
+            span.className = 'cb-brand-icon';
+            if (isMobile) {
+                span.style.width = '30px';
+                span.style.height = '30px';
+                span.style.borderRadius = '8px';
+                span.style.fontSize = '.9rem';
+            }
+            const icon = document.createElement('i');
+            icon.className = isMobile ? 'bi bi-car-front-fill' : 'bi bi-car-front-fill fs-5';
+            span.appendChild(icon);
+            slot.appendChild(span);
+        }
+    });
+});

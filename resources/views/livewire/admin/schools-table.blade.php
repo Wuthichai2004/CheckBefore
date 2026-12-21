@@ -2,7 +2,7 @@
     <x-ui.page-header title="จัดการโรงเรียน" subtitle="สร้าง แก้ไข และเปิด/ปิดการใช้งานโรงเรียน (Tenant)" icon="bi-building">
         <x-slot:actions>
             <button wire:click="create" class="btn btn-primary btn-touch px-3">
-                <i class="bi bi-plus-lg me-1"></i>เพิ่มโรงเรียน
+                <i class="bi bi-plus-lg"></i>เพิ่มโรงเรียน
             </button>
         </x-slot:actions>
     </x-ui.page-header>
@@ -35,17 +35,20 @@
                     @forelse ($schools as $school)
                         <tr>
                             <td class="fw-semibold">{{ $school->name }}</td>
-                            <td class="text-center">{{ $school->branches_count }}</td>
-                            <td class="text-center">{{ $school->users_count }}</td>
-                            <td class="text-center">{{ $school->vehicles_count }}</td>
+                            <td class="text-center cb-stat-value">{{ number_format($school->branches_count) }}</td>
+                            <td class="text-center cb-stat-value">{{ number_format($school->users_count) }}</td>
+                            <td class="text-center cb-stat-value">{{ number_format($school->vehicles_count) }}</td>
                             <td class="text-center"><x-ui.status-badge :active="$school->is_active" /></td>
                             <td class="text-end text-nowrap">
-                                <button wire:click="edit({{ $school->id }})" class="btn btn-sm btn-outline-primary">
-                                    <i class="bi bi-pencil me-1"></i>แก้ไข
-                                </button>
-                                <button wire:click="toggleActive({{ $school->id }})" class="btn btn-sm {{ $school->is_active ? 'btn-light' : 'btn-outline-success' }}">
-                                    {{ $school->is_active ? 'ปิดใช้งาน' : 'เปิดใช้งาน' }}
-                                </button>
+                                <div class="cb-action-group">
+                                    <button wire:click="edit({{ $school->id }})" wire:loading.attr="disabled" wire:target="edit({{ $school->id }})" class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-pencil"></i>แก้ไข
+                                    </button>
+                                    <button wire:click="toggleActive({{ $school->id }})" wire:loading.attr="disabled" wire:target="toggleActive({{ $school->id }})"
+                                            class="btn btn-sm {{ $school->is_active ? 'btn-light' : 'btn-outline-success' }}">
+                                        {{ $school->is_active ? 'ปิดใช้งาน' : 'เปิดใช้งาน' }}
+                                    </button>
+                                </div>
                             </td>
                         </tr>
                     @empty
@@ -64,14 +67,17 @@
                         <div class="fw-bold">{{ $school->name }}</div>
                         <x-ui.status-badge :active="$school->is_active" />
                     </div>
-                    <div class="small text-muted mb-2 d-flex gap-3">
-                        <span><i class="bi bi-shop me-1"></i>{{ $school->branches_count }} สาขา</span>
-                        <span><i class="bi bi-people me-1"></i>{{ $school->users_count }} ผู้ใช้</span>
-                        <span><i class="bi bi-car-front me-1"></i>{{ $school->vehicles_count }} คัน</span>
+                    <div class="small text-muted mb-3 d-flex flex-wrap gap-3 cb-stat-value">
+                        <span><i class="bi bi-shop me-1"></i>{{ number_format($school->branches_count) }} สาขา</span>
+                        <span><i class="bi bi-people me-1"></i>{{ number_format($school->users_count) }} ผู้ใช้</span>
+                        <span><i class="bi bi-car-front me-1"></i>{{ number_format($school->vehicles_count) }} คัน</span>
                     </div>
-                    <div class="d-flex gap-2">
-                        <button wire:click="edit({{ $school->id }})" class="btn btn-sm btn-outline-primary flex-grow-1">แก้ไข</button>
-                        <button wire:click="toggleActive({{ $school->id }})" class="btn btn-sm {{ $school->is_active ? 'btn-light' : 'btn-outline-success' }} flex-grow-1">
+                    <div class="cb-mobile-actions">
+                        <button wire:click="edit({{ $school->id }})" wire:loading.attr="disabled" wire:target="edit({{ $school->id }})" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-pencil"></i>แก้ไข
+                        </button>
+                        <button wire:click="toggleActive({{ $school->id }})" wire:loading.attr="disabled" wire:target="toggleActive({{ $school->id }})"
+                                class="btn btn-sm {{ $school->is_active ? 'btn-light' : 'btn-outline-success' }}">
                             {{ $school->is_active ? 'ปิดใช้งาน' : 'เปิดใช้งาน' }}
                         </button>
                     </div>
@@ -90,8 +96,8 @@
         <form wire:submit="save">
             <div class="modal-body">
                 <div class="mb-3">
-                    <label class="form-label fw-semibold">ชื่อโรงเรียน <span class="text-danger">*</span></label>
-                    <input wire:model="name" type="text" class="form-control @error('name') is-invalid @enderror" required>
+                    <label for="schoolName" class="form-label fw-semibold">ชื่อโรงเรียน <span class="text-danger">*</span></label>
+                    <input id="schoolName" wire:model="name" type="text" class="form-control @error('name') is-invalid @enderror" required>
                     @error('name')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 </div>
                 <div class="form-check form-switch">
@@ -101,7 +107,10 @@
             </div>
             <div class="modal-footer">
                 <button type="button" wire:click="closeModal" class="btn btn-light">ยกเลิก</button>
-                <button type="submit" class="btn btn-primary px-4">บันทึก</button>
+                <button type="submit" class="btn btn-primary px-4" wire:loading.attr="disabled" wire:target="save">
+                    <span wire:loading.remove wire:target="save">บันทึก</span>
+                    <span wire:loading wire:target="save"><span class="spinner-border spinner-border-sm me-1"></span>กำลังบันทึก...</span>
+                </button>
             </div>
         </form>
     </x-ui.modal>

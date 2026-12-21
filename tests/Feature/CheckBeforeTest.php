@@ -512,4 +512,46 @@ class CheckBeforeTest extends TestCase
 
         $this->assertFalse($orphanInspector->canAccessSystem());
     }
+
+    public function test_sidebar_shows_school_logo_and_name_only_to_own_school_users(): void
+    {
+        $schoolAdmin1 = User::where('username', 'school1')->firstOrFail();
+        $branchAdmin1 = User::where('username', 'branch1')->firstOrFail();
+        $inspector1 = User::where('username', 'inspector1')->firstOrFail();
+        $branchAdmin2 = User::where('username', 'branch2')->firstOrFail();
+        $superAdmin = User::where('username', 'superadmin')->firstOrFail();
+
+        $schoolAdmin1->school->update(['logo_path' => 'school-logos/school1-logo.png']);
+        $logoUrl = asset('storage/school-logos/school1-logo.png');
+
+        $this->actingAs($schoolAdmin1)
+            ->get(route('school.dashboard'))
+            ->assertOk()
+            ->assertSee($logoUrl, false)
+            ->assertSee($schoolAdmin1->school->name);
+
+        $this->actingAs($branchAdmin1)
+            ->get(route('branch.dashboard'))
+            ->assertOk()
+            ->assertSee($logoUrl, false)
+            ->assertSee($schoolAdmin1->school->name);
+
+        $this->actingAs($inspector1)
+            ->get(route('inspector.forms'))
+            ->assertOk()
+            ->assertSee($logoUrl, false)
+            ->assertSee($schoolAdmin1->school->name);
+
+        $this->actingAs($branchAdmin2)
+            ->get(route('branch.dashboard'))
+            ->assertOk()
+            ->assertDontSee($logoUrl, false)
+            ->assertSee($branchAdmin2->school->name);
+
+        $this->actingAs($superAdmin)
+            ->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertDontSee($logoUrl, false)
+            ->assertSee('Check Before');
+    }
 }

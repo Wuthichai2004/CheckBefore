@@ -2,7 +2,7 @@
     <x-ui.page-header title="จัดการข้อมูลรถ" subtitle="เพิ่ม แก้ไข และเปิด/ปิดการใช้งานรถในสาขา" icon="bi-car-front">
         <x-slot:actions>
             <button wire:click="create" class="btn btn-primary btn-touch px-3">
-                <i class="bi bi-plus-lg me-1"></i>เพิ่มรถ
+                <i class="bi bi-plus-lg"></i>เพิ่มรถ
             </button>
         </x-slot:actions>
     </x-ui.page-header>
@@ -19,7 +19,7 @@
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <select wire:model.live="filterType" class="form-select">
+                    <select wire:model.live="filterType" class="form-select" aria-label="กรองตามประเภทรถ">
                         <option value="">ทุกประเภทรถ</option>
                         @foreach (config('checkbefore.form_vehicle_types', []) as $type)
                             <option value="{{ $type }}">{{ $type }}</option>
@@ -51,21 +51,24 @@
                         <tr>
                             <td>
                                 <span class="cb-plate-chip">
-                                    <i class="bi {{ $isMoto ? 'cb-icon-moto text-primary' : 'bi-car-front-fill text-primary' }}"></i>
+                                    <i class="bi {{ $isMoto ? 'cb-icon-moto text-muted' : 'bi-car-front-fill text-muted' }}"></i>
                                     {{ $vehicle->plate_no }}
                                 </span>
                             </td>
                             <td>{{ $vehicle->province }}</td>
                             <td>{{ $vehicle->vehicle_type }}</td>
-                            <td class="text-center fw-semibold">{{ $vehicle->inspections_count }}</td>
+                            <td class="text-center fw-semibold cb-stat-value">{{ number_format($vehicle->inspections_count) }}</td>
                             <td class="text-center"><x-ui.status-badge :active="$vehicle->is_active" /></td>
                             <td class="text-end text-nowrap">
-                                <button wire:click="edit({{ $vehicle->id }})" class="btn btn-sm btn-outline-primary">
-                                    <i class="bi bi-pencil me-1"></i>แก้ไข
-                                </button>
-                                <button wire:click="toggleActive({{ $vehicle->id }})" class="btn btn-sm {{ $vehicle->is_active ? 'btn-light' : 'btn-outline-success' }}">
-                                    {{ $vehicle->is_active ? 'ปิดใช้งาน' : 'เปิดใช้งาน' }}
-                                </button>
+                                <div class="cb-action-group">
+                                    <button wire:click="edit({{ $vehicle->id }})" wire:loading.attr="disabled" wire:target="edit({{ $vehicle->id }})" class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-pencil"></i>แก้ไข
+                                    </button>
+                                    <button wire:click="toggleActive({{ $vehicle->id }})" wire:loading.attr="disabled" wire:target="toggleActive({{ $vehicle->id }})"
+                                            class="btn btn-sm {{ $vehicle->is_active ? 'btn-light' : 'btn-outline-success' }}">
+                                        {{ $vehicle->is_active ? 'ปิดใช้งาน' : 'เปิดใช้งาน' }}
+                                    </button>
+                                </div>
                             </td>
                         </tr>
                     @empty
@@ -86,19 +89,20 @@
                     <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
                         <div>
                             <span class="cb-plate-chip mb-1">
-                                <i class="bi {{ $isMoto ? 'cb-icon-moto text-primary' : 'bi-car-front-fill text-primary' }}"></i>
+                                <i class="bi {{ $isMoto ? 'cb-icon-moto text-muted' : 'bi-car-front-fill text-muted' }}"></i>
                                 {{ $vehicle->plate_no }}
                             </span>
                             <div class="small text-muted">{{ $vehicle->province }} · {{ $vehicle->vehicle_type }}</div>
                         </div>
                         <x-ui.status-badge :active="$vehicle->is_active" />
                     </div>
-                    <div class="small text-muted mb-2">ตรวจแล้ว {{ $vehicle->inspections_count }} ครั้ง</div>
-                    <div class="d-flex gap-2">
-                        <button wire:click="edit({{ $vehicle->id }})" class="btn btn-sm btn-outline-primary flex-grow-1">
-                            <i class="bi bi-pencil me-1"></i>แก้ไข
+                    <div class="small text-muted mb-3 cb-stat-value">ตรวจแล้ว {{ number_format($vehicle->inspections_count) }} ครั้ง</div>
+                    <div class="cb-mobile-actions">
+                        <button wire:click="edit({{ $vehicle->id }})" wire:loading.attr="disabled" wire:target="edit({{ $vehicle->id }})" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-pencil"></i>แก้ไข
                         </button>
-                        <button wire:click="toggleActive({{ $vehicle->id }})" class="btn btn-sm {{ $vehicle->is_active ? 'btn-light' : 'btn-outline-success' }} flex-grow-1">
+                        <button wire:click="toggleActive({{ $vehicle->id }})" wire:loading.attr="disabled" wire:target="toggleActive({{ $vehicle->id }})"
+                                class="btn btn-sm {{ $vehicle->is_active ? 'btn-light' : 'btn-outline-success' }}">
                             {{ $vehicle->is_active ? 'ปิดใช้งาน' : 'เปิดใช้งาน' }}
                         </button>
                     </div>
@@ -117,14 +121,14 @@
         <form wire:submit="save">
             <div class="modal-body">
                 <div class="mb-3">
-                    <label class="form-label fw-semibold">ทะเบียนรถ <span class="text-danger">*</span></label>
-                    <input wire:model="plate_no" type="text" class="form-control @error('plate_no') is-invalid @enderror" placeholder="เช่น 1กข 1234" required>
+                    <label for="vehiclePlateNo" class="form-label fw-semibold">ทะเบียนรถ <span class="text-danger">*</span></label>
+                    <input id="vehiclePlateNo" wire:model="plate_no" type="text" class="form-control @error('plate_no') is-invalid @enderror" required>
                     @error('plate_no')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label fw-semibold">จังหวัด <span class="text-danger">*</span></label>
-                    <select wire:model="province" class="form-select @error('province') is-invalid @enderror" required>
+                    <label for="vehicleProvince" class="form-label fw-semibold">จังหวัด <span class="text-danger">*</span></label>
+                    <select id="vehicleProvince" wire:model="province" class="form-select @error('province') is-invalid @enderror" required>
                         @foreach ($provinces as $prov)
                             <option value="{{ $prov }}">{{ $prov }}</option>
                         @endforeach
@@ -133,8 +137,8 @@
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label fw-semibold">ประเภทรถ <span class="text-danger">*</span></label>
-                    <select wire:model="vehicle_type" class="form-select @error('vehicle_type') is-invalid @enderror" required>
+                    <label for="vehicleType" class="form-label fw-semibold">ประเภทรถ <span class="text-danger">*</span></label>
+                    <select id="vehicleType" wire:model="vehicle_type" class="form-select @error('vehicle_type') is-invalid @enderror" required>
                         @foreach ($vehicleTypes as $type)
                             <option value="{{ $type }}">{{ $type }}</option>
                         @endforeach
@@ -149,7 +153,10 @@
             </div>
             <div class="modal-footer">
                 <button type="button" wire:click="closeModal" class="btn btn-light">ยกเลิก</button>
-                <button type="submit" class="btn btn-primary px-4">บันทึก</button>
+                <button type="submit" class="btn btn-primary px-4" wire:loading.attr="disabled" wire:target="save">
+                    <span wire:loading.remove wire:target="save">บันทึก</span>
+                    <span wire:loading wire:target="save"><span class="spinner-border spinner-border-sm me-1"></span>กำลังบันทึก...</span>
+                </button>
             </div>
         </form>
     </x-ui.modal>

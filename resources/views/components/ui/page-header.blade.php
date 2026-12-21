@@ -6,13 +6,13 @@
             <span class="cb-header-icon"><i class="bi {{ $icon }}"></i></span>
         @endif
         <div class="min-w-0">
-            <h1 class="h4 fw-bold mb-0 text-truncate">{{ $title }}</h1>
+            <h1 class="h4 fw-bold mb-0 lh-sm">{{ $title }}</h1>
             @if ($subtitle)
-                <div class="text-muted small">{{ $subtitle }}</div>
+                <div class="text-muted small mt-1">{{ $subtitle }}</div>
             @endif
         </div>
     </div>
     @if (isset($actions))
-        <div class="d-flex flex-wrap gap-2">{{ $actions }}</div>
+        <div class="d-flex flex-wrap align-items-center gap-2">{{ $actions }}</div>
     @endif
 </div>

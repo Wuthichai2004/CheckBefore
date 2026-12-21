@@ -42,6 +42,7 @@ class SchoolSettings extends Component
         }
 
         $school->update($data);
+        $this->dispatch('school-brand-updated', name: $school->name, logoUrl: $school->logoUrl());
         session()->flash('success', 'บันทึกตั้งค่าโรงเรียนเรียบร้อยแล้ว');
     }
 
@@ -54,6 +55,7 @@ class SchoolSettings extends Component
         }
         $this->currentLogo = null;
         $this->logo = null;
+        $this->dispatch('school-brand-updated', name: $school->name, logoUrl: null);
         session()->flash('success', 'ลบโลโก้โรงเรียนแล้ว');
     }
 

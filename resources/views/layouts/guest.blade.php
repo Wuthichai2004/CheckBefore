@@ -12,7 +12,7 @@
         <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-        <link href="{{ asset('css/checkbefore.css') }}?v=5" rel="stylesheet">
+        <link href="{{ asset('css/checkbefore.css') }}?v=9" rel="stylesheet">
         @livewireStyles
     </head>
     <body class="cb-auth-bg d-flex flex-column justify-content-center align-items-center min-vh-100 p-3">
@@ -26,7 +26,7 @@
 
         <div class="cb-auth-shell bg-white">
             <div class="row g-0">
-                <div class="col-md-5 d-none d-md-flex flex-column justify-content-between p-4 p-lg-5 cb-auth-brand-panel">
+                <div class="col-md-5 d-none d-md-flex flex-column justify-content-center p-4 p-lg-5 cb-auth-brand-panel">
                     <div>
                         <div class="d-flex align-items-center gap-2 mb-4">
                             <span class="cb-brand-icon" style="width: 44px; height: 44px; font-size: 1.4rem">
@@ -34,25 +34,7 @@
                             </span>
                             <span class="fs-4 fw-bold">Check Before</span>
                         </div>
-                        <h2 class="h4 fw-bold mb-2 lh-base">ตรวจสภาพรถก่อนใช้งาน<br>มั่นใจทุกการฝึกขับขี่</h2>
-                        <p class="small mb-4" style="color: #d4d4d8">
-                            รองรับทั้งรถยนต์และรถจักรยานยนต์สำหรับโรงเรียนสอนขับรถ แยกข้อมูลตามโรงเรียนและสาขาอย่างปลอดภัย
-                        </p>
-                    </div>
-
-                    <div class="d-flex flex-column gap-2 small">
-                        <div class="cb-auth-feature d-flex align-items-center gap-2">
-                            <i class="bi bi-phone text-primary fs-5"></i>
-                            <span>กรอกแบบตรวจและแนบรูปได้ง่ายจากมือถือ</span>
-                        </div>
-                        <div class="cb-auth-feature d-flex align-items-center gap-2">
-                            <i class="bi bi-building-check text-primary fs-5"></i>
-                            <span>จัดการหลายโรงเรียน หลายสาขาในระบบเดียว</span>
-                        </div>
-                        <div class="cb-auth-feature d-flex align-items-center gap-2">
-                            <i class="bi bi-printer text-primary fs-5"></i>
-                            <span>ดูประวัติย้อนหลังและพิมพ์รายงานได้ทันที</span>
-                        </div>
+                        <h2 class="h4 fw-bold mb-0 lh-base">ตรวจสภาพรถก่อนใช้งาน<br>มั่นใจทุกการฝึกขับขี่</h2>
                     </div>
                 </div>
 

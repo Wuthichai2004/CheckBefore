@@ -12,5 +12,6 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Paginator::useBootstrapFive();
+        config(['livewire.pagination_theme' => 'bootstrap']);
     }
 }

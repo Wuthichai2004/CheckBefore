@@ -2,7 +2,7 @@
     <x-ui.page-header title="จัดการสาขา" subtitle="สร้าง แก้ไข และเปิด/ปิดการใช้งานสาขาของโรงเรียน" icon="bi-shop">
         <x-slot:actions>
             <button wire:click="create" class="btn btn-primary btn-touch px-3">
-                <i class="bi bi-plus-lg me-1"></i>เพิ่มสาขา
+                <i class="bi bi-plus-lg"></i>เพิ่มสาขา
             </button>
         </x-slot:actions>
     </x-ui.page-header>
@@ -37,17 +37,20 @@
                         <tr>
                             <td class="fw-semibold">{{ $branch->name }}</td>
                             <td class="small text-muted">{{ $branch->address ?: '-' }}</td>
-                            <td class="text-center">{{ $branch->vehicles_count }}</td>
-                            <td class="text-center">{{ $branch->forms_count }}</td>
-                            <td class="text-center">{{ $branch->inspections_count }}</td>
+                            <td class="text-center cb-stat-value">{{ number_format($branch->vehicles_count) }}</td>
+                            <td class="text-center cb-stat-value">{{ number_format($branch->forms_count) }}</td>
+                            <td class="text-center cb-stat-value">{{ number_format($branch->inspections_count) }}</td>
                             <td class="text-center"><x-ui.status-badge :active="$branch->is_active" /></td>
                             <td class="text-end text-nowrap">
-                                <button wire:click="edit({{ $branch->id }})" class="btn btn-sm btn-outline-primary">
-                                    <i class="bi bi-pencil me-1"></i>แก้ไข
-                                </button>
-                                <button wire:click="toggleActive({{ $branch->id }})" class="btn btn-sm {{ $branch->is_active ? 'btn-light' : 'btn-outline-success' }}">
-                                    {{ $branch->is_active ? 'ปิดใช้งาน' : 'เปิดใช้งาน' }}
-                                </button>
+                                <div class="cb-action-group">
+                                    <button wire:click="edit({{ $branch->id }})" wire:loading.attr="disabled" wire:target="edit({{ $branch->id }})" class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-pencil"></i>แก้ไข
+                                    </button>
+                                    <button wire:click="toggleActive({{ $branch->id }})" wire:loading.attr="disabled" wire:target="toggleActive({{ $branch->id }})"
+                                            class="btn btn-sm {{ $branch->is_active ? 'btn-light' : 'btn-outline-success' }}">
+                                        {{ $branch->is_active ? 'ปิดใช้งาน' : 'เปิดใช้งาน' }}
+                                    </button>
+                                </div>
                             </td>
                         </tr>
                     @empty
@@ -69,14 +72,17 @@
                     @if ($branch->address)
                         <div class="small text-muted mb-2"><i class="bi bi-geo-alt me-1"></i>{{ $branch->address }}</div>
                     @endif
-                    <div class="small text-muted mb-2 d-flex gap-3">
-                        <span><i class="bi bi-car-front me-1"></i>{{ $branch->vehicles_count }} คัน</span>
-                        <span><i class="bi bi-ui-checks me-1"></i>{{ $branch->forms_count }} ฟอร์ม</span>
-                        <span><i class="bi bi-clipboard-check me-1"></i>{{ $branch->inspections_count }} ครั้ง</span>
+                    <div class="small text-muted mb-3 d-flex flex-wrap gap-3 cb-stat-value">
+                        <span><i class="bi bi-car-front me-1"></i>{{ number_format($branch->vehicles_count) }} คัน</span>
+                        <span><i class="bi bi-ui-checks me-1"></i>{{ number_format($branch->forms_count) }} ฟอร์ม</span>
+                        <span><i class="bi bi-clipboard-check me-1"></i>{{ number_format($branch->inspections_count) }} ครั้ง</span>
                     </div>
-                    <div class="d-flex gap-2">
-                        <button wire:click="edit({{ $branch->id }})" class="btn btn-sm btn-outline-primary flex-grow-1">แก้ไข</button>
-                        <button wire:click="toggleActive({{ $branch->id }})" class="btn btn-sm {{ $branch->is_active ? 'btn-light' : 'btn-outline-success' }} flex-grow-1">
+                    <div class="cb-mobile-actions">
+                        <button wire:click="edit({{ $branch->id }})" wire:loading.attr="disabled" wire:target="edit({{ $branch->id }})" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-pencil"></i>แก้ไข
+                        </button>
+                        <button wire:click="toggleActive({{ $branch->id }})" wire:loading.attr="disabled" wire:target="toggleActive({{ $branch->id }})"
+                                class="btn btn-sm {{ $branch->is_active ? 'btn-light' : 'btn-outline-success' }}">
                             {{ $branch->is_active ? 'ปิดใช้งาน' : 'เปิดใช้งาน' }}
                         </button>
                     </div>
@@ -95,13 +101,13 @@
         <form wire:submit="save">
             <div class="modal-body">
                 <div class="mb-3">
-                    <label class="form-label fw-semibold">ชื่อสาขา <span class="text-danger">*</span></label>
-                    <input wire:model="name" type="text" class="form-control @error('name') is-invalid @enderror" required>
+                    <label for="branchName" class="form-label fw-semibold">ชื่อสาขา <span class="text-danger">*</span></label>
+                    <input id="branchName" wire:model="name" type="text" class="form-control @error('name') is-invalid @enderror" required>
                     @error('name')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 </div>
                 <div class="mb-3">
-                    <label class="form-label fw-semibold">ที่อยู่ (ไม่บังคับ)</label>
-                    <textarea wire:model="address" rows="2" class="form-control @error('address') is-invalid @enderror"></textarea>
+                    <label for="branchAddress" class="form-label fw-semibold">ที่อยู่ (ไม่บังคับ)</label>
+                    <textarea id="branchAddress" wire:model="address" rows="2" class="form-control @error('address') is-invalid @enderror"></textarea>
                     @error('address')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 </div>
                 <div class="form-check form-switch">
@@ -111,7 +117,10 @@
             </div>
             <div class="modal-footer">
                 <button type="button" wire:click="closeModal" class="btn btn-light">ยกเลิก</button>
-                <button type="submit" class="btn btn-primary px-4">บันทึก</button>
+                <button type="submit" class="btn btn-primary px-4" wire:loading.attr="disabled" wire:target="save">
+                    <span wire:loading.remove wire:target="save">บันทึก</span>
+                    <span wire:loading wire:target="save"><span class="spinner-border spinner-border-sm me-1"></span>กำลังบันทึก...</span>
+                </button>
             </div>
         </form>
     </x-ui.modal>

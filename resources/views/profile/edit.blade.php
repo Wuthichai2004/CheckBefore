@@ -8,7 +8,7 @@
     <div class="row g-3">
         <div class="col-lg-6">
             <div class="card h-100">
-                <div class="card-body p-4">
+                <div class="card-body p-4 d-flex flex-column">
                     <header class="mb-3">
                         <h2 class="h5 fw-bold mb-1">ตั้งรหัสผ่านใหม่</h2>
                         <p class="text-muted small mb-0">กรอกรหัสผ่านปัจจุบันและกำหนดรหัสผ่านใหม่อย่างน้อย 8 ตัวอักษร</p>
@@ -20,7 +20,7 @@
                         </div>
                     @endif
 
-                    <form method="POST" action="{{ route('profile.password') }}">
+                    <form method="POST" action="{{ route('profile.password') }}" class="d-flex flex-column flex-grow-1">
                         @csrf
                         @method('PUT')
 
@@ -51,9 +51,11 @@
                             @enderror
                         </div>
 
-                        <button type="submit" class="btn btn-primary btn-touch px-4">
-                            <i class="bi bi-check-lg me-1"></i>บันทึกรหัสผ่านใหม่
-                        </button>
+                        <div class="mt-auto">
+                            <button type="submit" class="btn btn-primary btn-touch px-4">
+                                <i class="bi bi-check-lg"></i>บันทึกรหัสผ่านใหม่
+                            </button>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -61,7 +63,7 @@
 
         <div class="col-lg-6">
             <div class="card h-100">
-                <div class="card-body p-4">
+                <div class="card-body p-4 d-flex flex-column">
                     <header class="mb-3">
                         <h2 class="h5 fw-bold mb-1">เบอร์โทรศัพท์สำหรับรับ OTP</h2>
                         <p class="text-muted small mb-0">ใช้ยืนยันตัวตนทาง SMS เมื่อกดลืมรหัสผ่านที่หน้าเข้าสู่ระบบ</p>
@@ -73,7 +75,7 @@
                         </div>
                     @endif
 
-                    <form method="POST" action="{{ route('profile.phone') }}">
+                    <form method="POST" action="{{ route('profile.phone') }}" class="d-flex flex-column flex-grow-1">
                         @csrf
                         @method('PUT')
 
@@ -83,17 +85,18 @@
                                 <span class="input-group-text"><i class="bi bi-telephone"></i></span>
                                 <input id="phone" name="phone" type="tel" inputmode="tel"
                                        value="{{ old('phone', auth()->user()->phone) }}"
-                                       class="form-control @error('phone') is-invalid @enderror"
-                                       placeholder="เช่น 0812345678">
+                                       class="form-control @error('phone') is-invalid @enderror">
                             </div>
                             @error('phone')
                                 <div class="invalid-feedback d-block small">{{ $message }}</div>
                             @enderror
                         </div>
 
-                        <button type="submit" class="btn btn-primary btn-touch px-4">
-                            <i class="bi bi-telephone-check me-1"></i>บันทึกเบอร์โทรศัพท์
-                        </button>
+                        <div class="mt-auto">
+                            <button type="submit" class="btn btn-primary btn-touch px-4">
+                                <i class="bi bi-telephone-check"></i>บันทึกเบอร์โทรศัพท์
+                            </button>
+                        </div>
                     </form>
                 </div>
             </div>
