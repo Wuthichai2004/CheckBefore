@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Storage;
 
 class School extends Model
 {
@@ -46,10 +47,14 @@ class School extends Model
         }
 
         if (str_starts_with($path, 'images/')) {
-            return asset($path);
+            return is_file(public_path($path)) ? asset($path) : null;
         }
 
-        return asset('media/'.ltrim($path, '/'));
+        if (! Storage::disk('public')->exists($path)) {
+            return null;
+        }
+
+        return url('media/'.ltrim($path, '/'));
     }
 
     public function logoUrl(): ?string

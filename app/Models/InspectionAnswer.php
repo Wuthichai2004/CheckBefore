@@ -24,6 +24,6 @@ class InspectionAnswer extends Model
 
     public function photoUrl(): ?string
     {
-        return $this->photo_path ? asset('media/'.ltrim($this->photo_path, '/')) : null;
+        return $this->photo_path ? url('media/'.ltrim($this->photo_path, '/')) : null;
     }
 }

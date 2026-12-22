@@ -12,7 +12,7 @@
         <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-        <link href="{{ asset('css/checkbefore.css') }}?v=9" rel="stylesheet">
+        <link href="{{ asset('css/checkbefore.css') }}?v=10" rel="stylesheet">
         @livewireStyles
     </head>
     <body>
@@ -30,7 +30,7 @@
                     @if ($authSchool)
                         <span data-brand-logo-slot="desktop" class="flex-shrink-0">
                             @if ($schoolLogo)
-                                <img src="{{ $schoolLogo }}" alt="{{ $authSchool->name }}" class="cb-brand-logo">
+                                <img src="{{ $schoolLogo }}" alt="" class="cb-brand-logo">
                             @else
                                 <span class="cb-brand-icon"><i class="bi bi-car-front-fill fs-5"></i></span>
                             @endif
@@ -97,7 +97,7 @@
                         @if ($authSchool)
                             <span data-brand-logo-slot="mobile" class="flex-shrink-0">
                                 @if ($schoolLogo)
-                                    <img src="{{ $schoolLogo }}" alt="{{ $authSchool->name }}" class="cb-brand-logo cb-brand-logo-sm">
+                                    <img src="{{ $schoolLogo }}" alt="" class="cb-brand-logo cb-brand-logo-sm">
                                 @else
                                     <span class="cb-brand-icon" style="width: 30px; height: 30px; border-radius: 8px; font-size: .9rem">
                                         <i class="bi bi-car-front-fill"></i>

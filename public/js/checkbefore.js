@@ -150,7 +150,7 @@ window.addEventListener('school-brand-updated', (event) => {
         if (logoUrl) {
             const img = document.createElement('img');
             img.src = logoUrl;
-            img.alt = name || 'โลโก้โรงเรียน';
+            img.alt = '';
             img.className = isMobile ? 'cb-brand-logo cb-brand-logo-sm' : 'cb-brand-logo';
             slot.appendChild(img);
         } else {

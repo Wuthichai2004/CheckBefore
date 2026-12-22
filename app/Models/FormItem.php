@@ -22,7 +22,7 @@ class FormItem extends Model
 
     public static function resolveImageUrl(?string $path): ?string
     {
-        return $path ? asset('media/'.ltrim($path, '/')) : null;
+        return $path ? url('media/'.ltrim($path, '/')) : null;
     }
 
     public function imageUrl(): ?string

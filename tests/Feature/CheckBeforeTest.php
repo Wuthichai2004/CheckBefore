@@ -515,6 +515,10 @@ class CheckBeforeTest extends TestCase
 
     public function test_sidebar_shows_school_logo_and_name_only_to_own_school_users(): void
     {
+        Storage::fake('public');
+        $pngBytes = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=');
+        Storage::disk('public')->put('school-logos/school1-logo.png', $pngBytes);
+
         $schoolAdmin1 = User::where('username', 'school1')->firstOrFail();
         $branchAdmin1 = User::where('username', 'branch1')->firstOrFail();
         $inspector1 = User::where('username', 'inspector1')->firstOrFail();
@@ -553,6 +557,9 @@ class CheckBeforeTest extends TestCase
             ->assertOk()
             ->assertDontSee($logoUrl, false)
             ->assertSee('Check Before');
+
+        $schoolAdmin1->school->update(['logo_path' => 'school-logos/missing-file.png']);
+        $this->assertNull($schoolAdmin1->school->fresh()->logoUrl());
     }
 
     public function test_uploaded_storage_images_are_served_without_symlink_and_block_unsafe_paths(): void
