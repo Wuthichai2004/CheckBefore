@@ -1129,12 +1129,6 @@ input[type="file"].form-control-sm {
     pointer-events: none;
 }
 
-.cb-otp-input {
-    letter-spacing: .45em;
-    padding-left: calc(.75rem + .45em);
-    font-size: 1.4rem;
-}
-
 .cb-form-item-box {
     border: 1px solid var(--cb-border);
     border-radius: 12px;

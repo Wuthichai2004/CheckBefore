@@ -137,7 +137,7 @@
                                         </div>
                                     @elseif (! empty($item['image_path']) && empty($item['remove_image']))
                                         <div class="mt-2 d-flex align-items-center gap-2">
-                                            <img src="{{ asset('storage/'.$item['image_path']) }}" data-lightbox class="thumb" alt="รูปประกอบ">
+                                            <img src="{{ \App\Models\FormItem::resolveImageUrl($item['image_path']) }}" data-lightbox class="thumb" alt="รูปประกอบ">
                                             <button type="button" wire:click="removeItemImage({{ $catIndex }}, {{ $itemIndex }})"
                                                     wire:loading.attr="disabled" wire:target="removeItemImage({{ $catIndex }}, {{ $itemIndex }})"
                                                     class="btn btn-sm btn-outline-danger">

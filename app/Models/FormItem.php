@@ -20,8 +20,13 @@ class FormItem extends Model
         return $this->hasMany(InspectionAnswer::class);
     }
 
+    public static function resolveImageUrl(?string $path): ?string
+    {
+        return $path ? asset('media/'.ltrim($path, '/')) : null;
+    }
+
     public function imageUrl(): ?string
     {
-        return $this->image_path ? asset('storage/'.$this->image_path) : null;
+        return static::resolveImageUrl($this->image_path);
     }
 }

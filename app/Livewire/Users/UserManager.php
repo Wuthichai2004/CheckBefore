@@ -24,7 +24,6 @@ class UserManager extends Component
     public ?int $editingId = null;
     public string $name = '';
     public string $username = '';
-    public string $phone = '';
     public string $password = '';
     public ?int $school_id = null;
     public ?int $branch_id = null;
@@ -64,7 +63,6 @@ class UserManager extends Component
         $this->editingId = null;
         $this->name = '';
         $this->username = '';
-        $this->phone = '';
         $this->password = '';
         $this->school_id = Auth::user()->school_id;
         $this->branch_id = Auth::user()->branch_id;
@@ -79,7 +77,6 @@ class UserManager extends Component
         $this->editingId = $user->id;
         $this->name = $user->name;
         $this->username = $user->username;
-        $this->phone = (string) ($user->phone ?? '');
         $this->password = '';
         $this->school_id = $user->school_id;
         $this->branch_id = $user->branch_id;
@@ -90,15 +87,11 @@ class UserManager extends Component
     public function save(): void
     {
         $this->username = Str::lower(trim($this->username));
-        $rawPhone = trim($this->phone);
-        $normalizedPhone = $rawPhone === '' ? null : (User::normalizePhone($rawPhone) ?? $rawPhone);
-        $this->phone = $normalizedPhone ?? '';
         $role = $this->targetRole();
 
         $rules = [
             'name' => ['required', 'string', 'max:255'],
             'username' => ['required', 'string', 'max:60', 'alpha_dash', Rule::unique('users', 'username')->ignore($this->editingId)],
-            'phone' => ['nullable', 'regex:/^0\d{8,9}$/', Rule::unique('users', 'phone')->ignore($this->editingId)],
             'password' => $this->editingId ? ['nullable', 'string', Password::defaults()] : ['required', 'string', Password::defaults()],
             'is_active' => ['boolean'],
         ];
@@ -112,12 +105,9 @@ class UserManager extends Component
             ];
         }
 
-        $this->validate($rules, [
-            'phone.regex' => 'กรุณากรอกเบอร์โทรศัพท์ให้ถูกต้อง (เช่น 0812345678)',
-        ], [
+        $this->validate($rules, [], [
             'name' => 'ชื่อ-นามสกุล',
             'username' => 'ชื่อผู้ใช้',
-            'phone' => 'เบอร์โทรศัพท์',
             'password' => 'รหัสผ่าน',
             'school_id' => 'โรงเรียน',
             'branch_id' => 'สาขา',
@@ -126,7 +116,6 @@ class UserManager extends Component
         $data = [
             'name' => $this->name,
             'username' => $this->username,
-            'phone' => $normalizedPhone,
             'is_active' => $this->is_active,
             'school_id' => $role === 'school-admin' ? $this->school_id : Auth::user()->school_id,
             'branch_id' => match ($role) {
@@ -183,8 +172,7 @@ class UserManager extends Component
         $users = $this->scopedQuery()
             ->when($this->search !== '', fn ($q) => $q->where(fn ($sub) => $sub
                 ->where('name', 'like', "%{$this->search}%")
-                ->orWhere('username', 'like', "%{$this->search}%")
-                ->orWhere('phone', 'like', "%{$this->search}%")))
+                ->orWhere('username', 'like', "%{$this->search}%")))
             ->when($this->filterScopeId !== '' && $role === 'school-admin', fn ($q) => $q->where('school_id', $this->filterScopeId))
             ->when($this->filterScopeId !== '' && $role === 'branch-admin', fn ($q) => $q->where('branch_id', $this->filterScopeId))
             ->orderBy('name')

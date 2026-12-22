@@ -49,7 +49,7 @@ class School extends Model
             return asset($path);
         }
 
-        return asset('storage/'.$path);
+        return asset('media/'.ltrim($path, '/'));
     }
 
     public function logoUrl(): ?string

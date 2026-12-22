@@ -15,6 +15,7 @@ use App\Http\Controllers\School\BranchFormController as SchoolBranchFormControll
 use App\Http\Controllers\School\DashboardController as SchoolDashboardController;
 use App\Http\Controllers\School\ReportController as SchoolReportController;
 use App\Http\Controllers\School\SettingController as SchoolSettingController;
+use App\Http\Controllers\StorageFileController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -25,6 +26,10 @@ Route::get('/', function () {
         : redirect()->route('login');
 });
 
+Route::get('media/{path}', StorageFileController::class)
+    ->where('path', '(school-logos|form-items|inspection-photos)/[A-Za-z0-9._-]+')
+    ->name('media.show');
+
 Route::middleware(['auth', 'active'])->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');
 
@@ -34,9 +39,6 @@ Route::middleware(['auth', 'active'])->group(function () {
     Route::put('profile/password', [ProfileController::class, 'updatePassword'])
         ->middleware('permission:password.change-own')
         ->name('profile.password');
-    Route::put('profile/phone', [ProfileController::class, 'updatePhone'])
-        ->middleware('permission:password.change-own')
-        ->name('profile.phone');
 
     Route::prefix('admin')->name('admin.')->middleware('role:super-admin')->group(function () {
         Route::get('dashboard', AdminDashboardController::class)

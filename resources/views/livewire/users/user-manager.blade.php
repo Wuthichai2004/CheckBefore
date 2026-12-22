@@ -15,7 +15,7 @@
                 <div class="{{ $role === 'inspector' ? 'col-12' : 'col-md-7' }}">
                     <div class="cb-search-wrap">
                         <i class="bi bi-search cb-search-icon"></i>
-                        <input wire:model.live.debounce.300ms="search" type="search" class="form-control" placeholder="ค้นหาชื่อ, username หรือเบอร์โทร...">
+                        <input wire:model.live.debounce.300ms="search" type="search" class="form-control" placeholder="ค้นหาชื่อ หรือ username...">
                     </div>
                 </div>
                 @if ($role === 'school-admin')
@@ -48,7 +48,6 @@
                     <tr>
                         <th>ชื่อ-นามสกุล</th>
                         <th>Username</th>
-                        <th>เบอร์โทรศัพท์</th>
                         @if ($role === 'school-admin')
                             <th>โรงเรียน</th>
                         @elseif ($role === 'branch-admin')
@@ -68,13 +67,6 @@
                                 </div>
                             </td>
                             <td><span class="badge bg-light text-dark border font-monospace">{{ $user->username }}</span></td>
-                            <td class="text-nowrap">
-                                @if ($user->phone)
-                                    <span class="small font-monospace"><i class="bi bi-telephone text-muted me-1"></i>{{ $user->phone }}</span>
-                                @else
-                                    <span class="small text-muted">-</span>
-                                @endif
-                            </td>
                             @if ($role === 'school-admin')
                                 <td>{{ $user->school?->name ?? '-' }}</td>
                             @elseif ($role === 'branch-admin')
@@ -95,7 +87,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="{{ $role === 'inspector' ? 5 : 6 }}"><x-ui.empty icon="bi-people" message="ยังไม่มีบัญชีผู้ใช้" /></td>
+                            <td colspan="{{ $role === 'inspector' ? 4 : 5 }}"><x-ui.empty icon="bi-people" message="ยังไม่มีบัญชีผู้ใช้" /></td>
                         </tr>
                     @endforelse
                 </tbody>
@@ -115,10 +107,6 @@
                         </div>
                         <x-ui.status-badge :active="$user->is_active" />
                     </div>
-
-                    @if ($user->phone)
-                        <div class="small text-muted font-monospace mb-1"><i class="bi bi-telephone me-1"></i>{{ $user->phone }}</div>
-                    @endif
 
                     @if ($role === 'school-admin' && $user->school)
                         <div class="small text-muted mb-2"><i class="bi bi-building me-1"></i>{{ $user->school->name }}</div>
@@ -183,12 +171,6 @@
                     <label for="userUsername" class="form-label fw-semibold">Username <span class="text-danger">*</span></label>
                     <input id="userUsername" wire:model="username" type="text" class="form-control @error('username') is-invalid @enderror" required>
                     @error('username')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                </div>
-
-                <div class="mb-3">
-                    <label for="userPhone" class="form-label fw-semibold">เบอร์โทรศัพท์</label>
-                    <input id="userPhone" wire:model="phone" type="tel" inputmode="tel" class="form-control @error('phone') is-invalid @enderror">
-                    @error('phone')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 </div>
 
                 <div class="mb-3" x-data="{ show: false }">

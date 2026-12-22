@@ -20,7 +20,6 @@ class User extends Authenticatable
         'branch_id',
         'name',
         'username',
-        'phone',
         'password',
         'is_active',
     ];
@@ -51,26 +50,6 @@ class User extends Authenticatable
     public function inspections(): HasMany
     {
         return $this->hasMany(Inspection::class);
-    }
-
-    public function passwordResetOtps(): HasMany
-    {
-        return $this->hasMany(PasswordResetOtp::class);
-    }
-
-    public static function normalizePhone(?string $phone): ?string
-    {
-        $digits = preg_replace('/\D+/', '', (string) $phone);
-
-        if ($digits === '') {
-            return null;
-        }
-
-        if (str_starts_with($digits, '66') && strlen($digits) === 11) {
-            $digits = '0'.substr($digits, 2);
-        }
-
-        return $digits;
     }
 
     public function roleName(): ?string

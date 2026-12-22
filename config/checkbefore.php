@@ -31,23 +31,6 @@ return [
         'inspector' => 'ผู้ตรวจ',
     ],
 
-    'otp' => [
-        'driver' => env('OTP_DRIVER', 'log'),
-        'ttl_minutes' => (int) env('OTP_TTL_MINUTES', 5),
-        'resend_seconds' => (int) env('OTP_RESEND_SECONDS', 60),
-        'max_attempts' => 5,
-        'webhook_url' => env('OTP_SMS_WEBHOOK_URL'),
-        'webhook_token' => env('OTP_SMS_API_KEY'),
-        'sender' => env('OTP_SMS_SENDER', 'CheckBefore'),
-        'thaibulksms' => [
-            'endpoint' => env('THAIBULKSMS_ENDPOINT', 'https://api-v2.thaibulksms.com/sms'),
-            'api_key' => env('THAIBULKSMS_API_KEY'),
-            'api_secret' => env('THAIBULKSMS_API_SECRET'),
-            'sender' => env('THAIBULKSMS_SENDER', 'Demo'),
-            'force' => env('THAIBULKSMS_FORCE', 'standard'),
-        ],
-    ],
-
     'provinces' => [
         'กรุงเทพมหานคร', 'กระบี่', 'กาญจนบุรี', 'กาฬสินธุ์', 'กำแพงเพชร', 'ขอนแก่น', 'จันทบุรี',
         'ฉะเชิงเทรา', 'ชลบุรี', 'ชัยนาท', 'ชัยภูมิ', 'ชุมพร', 'เชียงราย', 'เชียงใหม่', 'ตรัง', 'ตราด',

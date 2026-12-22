@@ -7,12 +7,6 @@
         <p class="text-muted small mb-0">กรอกชื่อผู้ใช้และรหัสผ่านที่ได้รับจากผู้ดูแลระบบ</p>
     </div>
 
-    @if (session('status'))
-        <div class="alert alert-success cb-alert small py-2 mb-3" role="alert">
-            <i class="bi bi-check-circle-fill me-1"></i>{{ session('status') }}
-        </div>
-    @endif
-
     @if (session('error'))
         <div class="alert alert-danger cb-alert small py-2 mb-3" role="alert">
             <i class="bi bi-exclamation-triangle-fill me-1"></i>{{ session('error') }}
@@ -51,14 +45,9 @@
             @enderror
         </div>
 
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <div class="form-check mb-0">
-                <input id="remember" name="remember" type="checkbox" class="form-check-input" @checked(old('remember'))>
-                <label for="remember" class="form-check-label small text-muted">จดจำการเข้าสู่ระบบ</label>
-            </div>
-            <a href="{{ route('password.request') }}" class="small text-decoration-none fw-semibold">
-                ลืมรหัสผ่าน?
-            </a>
+        <div class="form-check mb-4">
+            <input id="remember" name="remember" type="checkbox" class="form-check-input" @checked(old('remember'))>
+            <label for="remember" class="form-check-label small text-muted">จดจำการเข้าสู่ระบบ</label>
         </div>
 
         <div class="d-grid">

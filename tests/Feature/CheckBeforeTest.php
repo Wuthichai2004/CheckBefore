@@ -522,7 +522,7 @@ class CheckBeforeTest extends TestCase
         $superAdmin = User::where('username', 'superadmin')->firstOrFail();
 
         $schoolAdmin1->school->update(['logo_path' => 'school-logos/school1-logo.png']);
-        $logoUrl = asset('storage/school-logos/school1-logo.png');
+        $logoUrl = School::resolveLogoUrl('school-logos/school1-logo.png');
 
         $this->actingAs($schoolAdmin1)
             ->get(route('school.dashboard'))
@@ -553,5 +553,35 @@ class CheckBeforeTest extends TestCase
             ->assertOk()
             ->assertDontSee($logoUrl, false)
             ->assertSee('Check Before');
+    }
+
+    public function test_uploaded_storage_images_are_served_without_symlink_and_block_unsafe_paths(): void
+    {
+        Storage::fake('public');
+
+        $pngBytes = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=');
+
+        Storage::disk('public')->put('school-logos/test-logo.png', $pngBytes);
+        Storage::disk('public')->put('form-items/test-item.png', $pngBytes);
+        Storage::disk('public')->put('inspection-photos/test-photo.png', $pngBytes);
+        Storage::disk('public')->put('school-logos/note.txt', 'plain text');
+        Storage::disk('public')->put('private-folder/secret.png', $pngBytes);
+
+        $this->get('/media/school-logos/test-logo.png')
+            ->assertOk()
+            ->assertHeader('Content-Type', 'image/png');
+
+        $this->get('/media/form-items/test-item.png')
+            ->assertOk()
+            ->assertHeader('Content-Type', 'image/png');
+
+        $this->get('/media/inspection-photos/test-photo.png')
+            ->assertOk()
+            ->assertHeader('Content-Type', 'image/png');
+
+        $this->get('/media/school-logos/note.txt')->assertNotFound();
+        $this->get('/media/school-logos/missing.png')->assertNotFound();
+        $this->get('/media/private-folder/secret.png')->assertNotFound();
+        $this->get('/media/school-logos/..')->assertNotFound();
     }
 }

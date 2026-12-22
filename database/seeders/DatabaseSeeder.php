@@ -21,7 +21,6 @@ class DatabaseSeeder extends Seeder
 
         $superAdmin = $this->seedUser('superadmin', [
             'name' => 'ผู้ดูแลระบบหลัก',
-            'phone' => '0800000001',
             'password' => $password,
             'is_active' => true,
         ], 'super-admin');
@@ -126,7 +125,6 @@ class DatabaseSeeder extends Seeder
         $schoolAdminA = $this->seedUser('school1', [
             'school_id' => $schoolA->id,
             'name' => 'ผู้ดูแลโรงเรียนปลอดภัย',
-            'phone' => '0810000001',
             'password' => $password,
             'is_active' => true,
         ], 'school-admin');
@@ -135,7 +133,6 @@ class DatabaseSeeder extends Seeder
             'school_id' => $schoolA->id,
             'branch_id' => $branchA1->id,
             'name' => 'หัวหน้าสาขาลาดพร้าว',
-            'phone' => '0820000001',
             'password' => $password,
             'is_active' => true,
         ], 'branch-admin');
@@ -144,7 +141,6 @@ class DatabaseSeeder extends Seeder
             'school_id' => $schoolA->id,
             'branch_id' => $branchA1->id,
             'name' => 'ครูสมชาย ใจดี',
-            'phone' => '0830000001',
             'password' => $password,
             'is_active' => true,
         ], 'inspector');
@@ -223,7 +219,6 @@ class DatabaseSeeder extends Seeder
         $schoolAdminB = $this->seedUser('school2', [
             'school_id' => $schoolB->id,
             'name' => 'ผู้ดูแลโรงเรียนก้าวหน้า',
-            'phone' => '0810000002',
             'password' => $password,
             'is_active' => true,
         ], 'school-admin');
@@ -232,7 +227,6 @@ class DatabaseSeeder extends Seeder
             'school_id' => $schoolB->id,
             'branch_id' => $branchB1->id,
             'name' => 'หัวหน้าสาขาเชียงใหม่',
-            'phone' => '0820000002',
             'password' => $password,
             'is_active' => true,
         ], 'branch-admin');
@@ -241,7 +235,6 @@ class DatabaseSeeder extends Seeder
             'school_id' => $schoolB->id,
             'branch_id' => $branchB1->id,
             'name' => 'ครูวิชัย มั่นคง',
-            'phone' => '0830000002',
             'password' => $password,
             'is_active' => true,
         ], 'inspector');
@@ -268,11 +261,6 @@ class DatabaseSeeder extends Seeder
     protected function seedUser(string $username, array $attributes, string $role): User
     {
         $user = User::firstOrCreate(['username' => $username], $attributes);
-
-        if (! $user->phone && ! empty($attributes['phone']) && ! User::where('phone', $attributes['phone'])->exists()) {
-            $user->update(['phone' => $attributes['phone']]);
-        }
-
         $user->syncRoles([$role]);
 
         return $user;
