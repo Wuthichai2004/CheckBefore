@@ -140,17 +140,24 @@
                                 </div>
                             </div>
 
-                            <div class="row g-2 align-items-stretch">
-                                <div class="col-12 col-md-7">
+                            <div class="row g-2 align-items-start">
+                                <div class="col-12 col-md-6">
                                     <input wire:model="itemNotes.{{ $item->id }}" type="text" class="form-control" style="min-height: 44px"
                                            placeholder="หมายเหตุข้อนี้ (ไม่บังคับ)">
                                 </div>
-                                <div class="col-12 col-md-5" x-data="photoUpload('photos.{{ $item->id }}', 1600)">
-                                    <label class="btn btn-light btn-touch w-100 mb-0" style="cursor: pointer">
-                                        <i class="bi bi-camera text-primary"></i>
-                                        <span>{{ ! empty($photos[$item->id]) ? 'เปลี่ยนรูปถ่าย' : 'แนบรูป / ถ่ายรูป' }}</span>
-                                        <input type="file" accept="image/*" @change="pick($event)" class="d-none">
-                                    </label>
+                                <div class="col-12 col-md-6" x-data="photoUpload('photos.{{ $item->id }}', 1600)">
+                                    <div class="cb-mobile-actions">
+                                        <label class="btn btn-light mb-0 text-nowrap" style="cursor: pointer">
+                                            <i class="bi bi-camera-fill text-primary"></i>
+                                            <span>{{ ! empty($photos[$item->id]) ? 'ถ่ายใหม่' : 'ถ่ายรูป' }}</span>
+                                            <input type="file" accept="image/*" capture="environment" @change="pick($event)" class="d-none">
+                                        </label>
+                                        <label class="btn btn-light mb-0 text-nowrap" style="cursor: pointer">
+                                            <i class="bi bi-images text-dark"></i>
+                                            <span>{{ ! empty($photos[$item->id]) ? 'เปลี่ยนรูป' : 'คลังรูปภาพ' }}</span>
+                                            <input type="file" accept="image/*" @change="pick($event)" class="d-none">
+                                        </label>
+                                    </div>
                                     <div x-show="uploading" class="small text-primary mt-1">
                                         กำลังอัปโหลดรูป <span x-text="progress"></span>%...
                                     </div>
