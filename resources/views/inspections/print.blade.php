@@ -13,7 +13,9 @@
     <body class="bg-white">
         <div class="container py-3" style="max-width: 900px">
             <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom no-print">
-                <a href="{{ route('inspections.show', $inspection) }}" class="btn btn-light">
+                <a href="{{ route('inspections.show', $inspection) }}"
+                   onclick="if (window.opener && !window.opener.closed) { window.opener.focus(); window.close(); return false; }"
+                   class="btn btn-light">
                     <i class="bi bi-arrow-left me-1"></i>กลับหน้ารายละเอียด
                 </a>
                 <button type="button" onclick="window.print()" class="btn btn-primary fw-semibold">

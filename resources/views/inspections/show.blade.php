@@ -8,7 +8,7 @@
             <a href="{{ auth()->user()->hasRole('super-admin') ? route('admin.dashboard') : route('inspections.index') }}" class="btn btn-light btn-touch px-3">
                 <i class="bi bi-arrow-left"></i>กลับ
             </a>
-            <a href="{{ route('inspections.print', $inspection) }}" target="_blank" class="btn btn-primary btn-touch px-3">
+            <a href="{{ route('inspections.print', $inspection) }}" target="_blank" rel="opener" class="btn btn-primary btn-touch px-3">
                 <i class="bi bi-printer"></i>พิมพ์ผลตรวจ
             </a>
         </x-slot:actions>
