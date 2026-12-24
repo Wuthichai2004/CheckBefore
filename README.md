@@ -7,23 +7,27 @@
 ## เทคโนโลยีที่ใช้ (Tech Stack)
 
 - **Backend:** PHP 8.2+, Laravel 12
-- **Frontend / Reactivity:** HTML5, CSS3, JavaScript (Vanilla JS + Alpine.js), Bootstrap 5.3 + Bootstrap Icons (CDN), Livewire 4
-- **Authorization:** Spatie Laravel Permission (`role` + `permission`)
-- **Database:** MySQL (XAMPP / MariaDB) และรองรับ SQLite สำหรับ Automated Tests
+- **Frontend / Reactivity:** HTML5, CSS3, JavaScript (Vanilla JS + Alpine.js), Bootstrap 5.3 + Bootstrap Icons (CDN พร้อม SRI), Livewire 4 (ไม่ต้องใช้ npm/build step)
+- **Authorization:** Spatie Laravel Permission (`role` + `permission`) + Laravel Policies
+- **Database:** MySQL (XAMPP / MariaDB) และ SQLite `:memory:` สำหรับ Automated Tests
 
 ---
 
 ## ความสามารถของระบบ
 
-- **Multi-tenant & Active Control:** แยกข้อมูลอัตโนมัติตามโรงเรียน (`BelongsToSchool` Global Scope + Policy) และบล็อกการเข้าใช้งานทันทีหากบัญชี โรงเรียน หรือสาขาถูกปิดใช้งาน
+- **Multi-tenant & Active Control:** แยกข้อมูลอัตโนมัติตามโรงเรียน (`BelongsToSchool` Global Scope + Policy) และตัดสิทธิ์ทันทีหากบัญชี โรงเรียน หรือสาขาถูกปิดใช้งาน
 - **4 บทบาทผู้ใช้ (Roles):**
-  1. **Super Admin:** Dashboard ภาพรวมทุกโรงเรียน, สร้าง/แก้ไข/เปิด-ปิดโรงเรียน, สร้างบัญชี School Admin, จัดการ **แบบฟอร์มกลาง** (รถยนต์ & รถจักรยานยนต์)
-  2. **School Admin:** Dashboard โรงเรียน, จัดการสาขา, บัญชี Branch Admin, กำหนดแบบฟอร์มให้แต่ละสาขา, สร้าง/แก้ไขแบบฟอร์มของโรงเรียน (+ รูปประกอบข้อตรวจ), ตั้งชื่อและโลโก้โรงเรียน, รายงานรายสาขา และประวัติการตรวจทุกสาขา
-  3. **Branch Admin:** Dashboard สาขา, จัดการข้อมูลรถ (รถยนต์/รถจักรยานยนต์/รถบรรทุก/รถโดยสาร), จัดการบัญชีผู้ตรวจในสาขา, ดูประวัติการตรวจของสาขา
-  4. **ผู้ตรวจ (Inspector):** เลือกแบบฟอร์มที่สาขาเปิดใช้งาน, กรอกแบบตรวจบนมือถือ (เลือกรถเฉพาะที่เปิดใช้งานในสาขา, เลขไมล์, ปุ่มใหญ่กดง่ายด้วยนิ้ว, แนบรูปถ่ายพร้อมย่อรูปฝั่ง JS ก่อนอัปโหลด), ดูประวัติการตรวจของตนเอง
+  1. **Super Admin:** Dashboard ภาพรวมทุกโรงเรียน, สร้าง/แก้ไข/เปิด-ปิดโรงเรียน, สร้าง/แก้ไขบัญชี School Admin (พร้อมยืนยันรหัสผ่าน), จัดการ **แบบฟอร์มกลาง**, และดูประวัติการตรวจของทุกโรงเรียน
+  2. **School Admin:** Dashboard โรงเรียน, จัดการสาขา, บัญชี Branch Admin, กำหนดแบบฟอร์มให้แต่ละสาขา, สร้าง/แก้ไข/ลบแบบฟอร์มของโรงเรียน (+ รูปประกอบข้อละ 1 รูป), ตั้งชื่อและโลโก้โรงเรียน (แสดงบน Sidebar/Topbar ของโรงเรียนตนเองและหน้าพิมพ์), รายงานรายสาขา, และประวัติการตรวจทุกสาขา
+  3. **Branch Admin:** Dashboard สาขา, จัดการข้อมูลรถในสาขา, จัดการบัญชีผู้ตรวจในสาขา, ดูประวัติการตรวจของสาขา
+  4. **ผู้ตรวจ (Inspector):** เลือกแบบฟอร์มที่สาขาเปิดใช้งาน, กรอกแบบตรวจบนมือถือ (เลือกรถเฉพาะที่เปิดใช้งานในสาขา, เลขไมล์, ปุ่มใหญ่กดง่ายมือเดียว, แยกปุ่มถ่ายรูปจากกล้องและเลือกจากคลังรูปภาพพร้อมย่อรูปฝั่ง JS), ดูประวัติการตรวจของตนเอง
 - **ส่วนกลาง:**
-  - หน้ารายละเอียดผลตรวจพร้อม Lightbox กดดูรูปขนาดใหญ่ได้ทุก Role
-  - หน้าพิมพ์ผลตรวจด้วย `window.print()` พร้อมหัวกระดาษแสดงชื่อและโลโก้โรงเรียน
+  - หน้ารายละเอียดผลตรวจพร้อม Lightbox กดดูรูปขนาดใหญ่ได้ครบทั้ง 4 Role
+  - หน้าพิมพ์ผลตรวจด้วย `window.print()` พร้อมหัวกระดาษแสดงชื่อและโลโก้โรงเรียน และปิดแท็บกลับหน้ารายละเอียดได้ทันที
+- **มาตรฐานความปลอดภัย:**
+  - เสิร์ฟไฟล์รูปที่อัปโหลดผ่าน `/media/{path}` (`StorageFileController`) ที่บังคับ Login และตรวจสิทธิ์ตาม Tenant/Policy (ไม่เปิดไฟล์สาธารณะ และไม่ต้องรัน `storage:link`)
+  - บังคับตรวจสิทธิ์ทุก Livewire Request (`Livewire::addPersistentMiddleware`) และล็อกตัวแปรฝั่งเซิร์ฟเวอร์ด้วย `#[Locked]`
+  - กำหนด HTTP Security Headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) และ SRI (`integrity`) บน Bootstrap CDN
 
 ---
 
@@ -35,19 +39,16 @@
 
 ### 2. ตั้งค่าโปรเจกต์
 ```bash
-# 1. ติดตั้ง PHP dependencies
 composer install
-
-# 2. คัดลอกไฟล์ตั้งค่า (หากยังไม่มี .env)
 copy .env.example .env
-
-# 3. สร้าง Application Key
 php artisan key:generate
 ```
 
-### 3. ตั้งค่าฐานข้อมูล MySQL
-สร้างฐานข้อมูลชื่อ `check_before` (`utf8mb4_unicode_ci`) ใน phpMyAdmin หรือ MySQL จากนั้นตรวจสอบในไฟล์ `.env`:
+### 3. ตั้งค่าฐานข้อมูลและ Timezone ใน `.env`
+สร้างฐานข้อมูลชื่อ `check_before` (`utf8mb4_unicode_ci`) ใน phpMyAdmin หรือ MySQL แล้วตรวจสอบค่าใน `.env`:
 ```env
+APP_TIMEZONE=Asia/Bangkok
+
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
@@ -56,7 +57,7 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-จากนั้นรัน Migration และ Seeder (ระบบเสิร์ฟรูปที่อัปโหลดผ่าน `/media/...` ให้อัตโนมัติ ไม่ต้องรัน `storage:link`):
+จากนั้นรัน Migration และ Seeder:
 ```bash
 php artisan migrate --seed
 ```
@@ -100,8 +101,11 @@ app/
 │   │   ├── FormController.php                       # รายการ/สร้าง/แก้ไข/ดูรายละเอียดฟอร์ม
 │   │   ├── InspectionController.php                 # ประวัติ/รายละเอียด/หน้าพิมพ์ (window.print)
 │   │   ├── ProfileController.php                    # เปลี่ยนรหัสผ่านตัวเอง
+│   │   ├── StorageFileController.php                # เสิร์ฟรูปอัปโหลด (/media/...) พร้อมตรวจสิทธิ์ Tenant
 │   │   └── UserController.php                       # จัดการบัญชีผู้ใช้ (ใช้ร่วม 3 Admin Roles)
-│   ├── Middleware/EnsureAccountIsActive.php         # ตรวจสถานะ user/school/branch
+│   ├── Middleware/
+│   │   ├── EnsureAccountIsActive.php                # ตรวจสถานะ user/school/branch
+│   │   └── SecurityHeaders.php                      # HTTP Security Headers
 │   └── Requests/Auth/LoginRequest.php               # ตรวจสอบข้อมูล Login + rate limit
 ├── Livewire/                                        # Class-based Livewire (แยก Logic ออกจาก View)
 │   ├── Admin/SchoolsTable.php
@@ -119,12 +123,14 @@ app/
 ├── Policies/
 │   ├── FormPolicy.php                               # สิทธิ์ดู/แก้ไขฟอร์ม (ห้ามแก้ฟอร์มกลาง)
 │   └── InspectionPolicy.php                         # สิทธิ์ดูผลตรวจตาม role & tenant
+├── Providers/
+│   └── AppServiceProvider.php                       # Bootstrap Pagination + Livewire Persistent Middleware
 └── Services/                                        # Business Logic & DB Transactions
     ├── FormBuilderService.php                       # บันทึก/แก้ไขแบบฟอร์ม หมวดหมู่ ข้อตรวจ และรูปประกอบ
     └── InspectionRecorder.php                       # บันทึกผลตรวจพร้อม Snapshot ข้อมูลฟอร์มและรูปถ่าย
 
 config/
-└── checkbefore.php                                  # ประเภทรถ, จังหวัด, ตัวเลือกผลตรวจ, ชื่อ role
+└── checkbefore.php                                  # ประเภทรถ, จังหวัด, ชื่อ role
 
 database/
 ├── migrations/
@@ -135,36 +141,41 @@ database/
 
 public/
 ├── css/checkbefore.css                              # ธีมสีส้ม-เทาเข้ม และสไตล์มือถือ/พิมพ์
+├── images/                                          # ไอคอนรถจักรยานยนต์และโลโก้โรงเรียนเริ่มต้น
 └── js/checkbefore.js                                # ย่อรูปก่อนอัปโหลด (Canvas) + Lightbox
 
-resources/views/                                     # Pure Blade Views (HTML/CSS เท่านั้น)
+resources/views/                                     # Pure Blade Views
 ├── auth/login.blade.php
 ├── admin/, school/, branch/, forms/, inspector/, inspections/, users/, profile/
 ├── components/ui/                                   # Blade UI Components (modal, stat, badge, ...)
-├── layouts/                                         # app.blade.php, guest.blade.php, partials/menu.blade.php
+├── layouts/                                         # app.blade.php, guest.blade.php, partials/{menu,bottom-nav}.blade.php
 └── livewire/                                        # Blade Templates ของ Livewire Components
 
 routes/
 ├── web.php                                          # Routes หลักทั้งหมดชี้ไปยัง Controllers
 └── auth.php                                         # Login & Logout
+
+tests/Feature/
+├── Auth/{AuthenticationTest,PasswordUpdateTest}.php # ทดสอบ Login, Logout, ยืนยันรหัสผ่าน
+├── CheckBeforeTest.php                              # ทดสอบฟีเจอร์หลัก, Tenant Isolation, Security
+└── TestReport35CasesTest.php                        # ชุดทดสอบครบ 35 กรณี (TC001-TC035)
 ```
 
 ---
 
 ## การทดสอบอัตโนมัติ (Automated Tests)
 
-รันคำสั่ง:
 ```bash
 php artisan test
 ```
-> หมายเหตุ: ชุดทดสอบใช้ SQLite `:memory:` ตามค่าใน `phpunit.xml` เพื่อไม่ให้กระทบข้อมูลจริงใน MySQL
+> ชุดทดสอบใช้ SQLite `:memory:` ตามค่าใน `phpunit.xml` จึงไม่กระทบข้อมูลในฐานข้อมูล MySQL
 
 ---
 
 ## แนวทางการพัฒนาต่อ (Developer Guide)
 
-- **เพิ่มหน้าใหม่:** สร้าง Controller ใน `app/Http/Controllers/`, ประกาศ Route ใน `routes/web.php` พร้อม Middleware `role:` / `permission:`, และเพิ่มลิงก์เมนูใน `resources/views/layouts/partials/menu.blade.php`
-- **เพิ่มตารางที่ผูกกับโรงเรียน (Multi-tenant):** ใส่คอลัมน์ `school_id` ใน Migration และใช้ Trait `App\Models\Concerns\BelongsToSchool` ใน Model เพื่อให้ Query แยกข้อมูลตามโรงเรียนให้อัตโนมัติ
+- **เพิ่มหน้าใหม่:** สร้าง Controller ใน `app/Http/Controllers/`, ประกาศ Route ใน `routes/web.php` พร้อม Middleware `role:` / `permission:`, และเพิ่มลิงก์ใน `resources/views/layouts/partials/menu.blade.php` (และ `bottom-nav.blade.php` หากต้องการบนมือถือ)
+- **เพิ่มตารางที่ผูกกับโรงเรียน (Multi-tenant):** ใส่คอลัมน์ `school_id` ใน Migration และใช้ Trait `App\Models\Concerns\BelongsToSchool` ใน Model เพื่อให้ Query แยกข้อมูลตามโรงเรียนอัตโนมัติ
 - **เพิ่ม Role หรือ Permission:** แก้ไข `RolesAndPermissionsSeeder::MATRIX` แล้วรัน `php artisan db:seed --class=RolesAndPermissionsSeeder`
 - **เพิ่มประเภทรถหรือจังหวัด:** แก้ไขใน `config/checkbefore.php`
-- **เพิ่ม Business Logic ที่ซับซ้อน (Transaction / Upload):** แยกไว้ใน `app/Services/` เพื่อให้ Controller และ Livewire Component กระชับและทดสอบแยกได้ง่าย
+- **เพิ่ม Business Logic ที่ซับซ้อน (Transaction / Upload):** แยกไว้ใน `app/Services/` และล็อกตัวแปร ID ฝั่ง Livewire ด้วย `#[Locked]`

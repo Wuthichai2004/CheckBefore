@@ -55,15 +55,12 @@
                     @else
                         <div class="row g-2">
                             @foreach ($vehicles as $vehicle)
-                                @php
-                                    $isMoto = str_starts_with($vehicle->vehicle_type, 'รถจักรยานยนต์');
-                                @endphp
                                 <div class="col-12 col-sm-6 col-lg-4">
                                     <input type="radio" class="btn-check" name="vehicle_id" id="veh-{{ $vehicle->id }}"
                                            value="{{ $vehicle->id }}" wire:model.live="vehicle_id">
                                     <label class="btn vehicle-option w-100 d-flex align-items-center gap-3 px-3 py-2" for="veh-{{ $vehicle->id }}">
                                         <span class="cb-vehicle-icon">
-                                            <i class="bi {{ $isMoto ? 'cb-icon-moto' : 'bi-car-front-fill' }}"></i>
+                                            <i class="bi {{ $vehicle->typeIcon() }}"></i>
                                         </span>
                                         <div class="min-w-0">
                                             <div class="fw-bold fs-6 text-truncate">{{ $vehicle->plate_no }} <span class="fw-normal text-muted small">{{ $vehicle->province }}</span></div>

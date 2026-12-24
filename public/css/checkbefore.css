@@ -7,7 +7,6 @@
     --cb-primary-subtle: #fff4ec;
     --cb-primary-border: #ffd6b8;
     --cb-charcoal: #1b1c20;
-    --cb-charcoal-soft: #26282e;
     --cb-surface: #f8fafc;
     --cb-border: #e2e8f0;
     --cb-border-soft: #f1f5f9;
@@ -972,18 +971,6 @@ input[type="file"].form-control-sm {
     background: var(--cb-primary-subtle);
     color: var(--cb-primary-dark);
     border: 1px solid var(--cb-primary-border);
-}
-
-.cb-step-pill-done {
-    background: #f0fdf4;
-    color: #15803d;
-    border-color: #bbf7d0;
-}
-
-.cb-step-pill-idle {
-    background: #f8fafc;
-    color: #64748b;
-    border-color: var(--cb-border);
 }
 
 .inspect-item {

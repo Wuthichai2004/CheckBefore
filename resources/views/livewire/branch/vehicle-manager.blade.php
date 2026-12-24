@@ -45,13 +45,10 @@
                 </thead>
                 <tbody>
                     @forelse ($vehicles as $vehicle)
-                        @php
-                            $isMoto = str_starts_with($vehicle->vehicle_type, 'รถจักรยานยนต์');
-                        @endphp
                         <tr>
                             <td>
                                 <span class="cb-plate-chip">
-                                    <i class="bi {{ $isMoto ? 'cb-icon-moto text-muted' : 'bi-car-front-fill text-muted' }}"></i>
+                                    <i class="bi {{ $vehicle->typeIcon() }} text-muted"></i>
                                     {{ $vehicle->plate_no }}
                                 </span>
                             </td>
@@ -82,14 +79,11 @@
 
         <div class="d-md-none">
             @forelse ($vehicles as $vehicle)
-                @php
-                    $isMoto = str_starts_with($vehicle->vehicle_type, 'รถจักรยานยนต์');
-                @endphp
                 <div class="cb-mobile-card">
                     <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
                         <div>
                             <span class="cb-plate-chip mb-1">
-                                <i class="bi {{ $isMoto ? 'cb-icon-moto text-muted' : 'bi-car-front-fill text-muted' }}"></i>
+                                <i class="bi {{ $vehicle->typeIcon() }} text-muted"></i>
                                 {{ $vehicle->plate_no }}
                             </span>
                             <div class="small text-muted">{{ $vehicle->province }} · {{ $vehicle->vehicle_type }}</div>

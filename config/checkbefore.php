@@ -19,11 +19,6 @@ return [
         'รถโดยสาร',
     ],
 
-    'results' => [
-        'pass' => 'ผ่าน',
-        'fail' => 'ไม่ผ่าน',
-    ],
-
     'roles' => [
         'super-admin' => 'Super Admin',
         'school-admin' => 'School Admin',

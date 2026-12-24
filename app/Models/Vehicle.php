@@ -32,4 +32,16 @@ class Vehicle extends Model
     {
         return "{$this->plate_no} {$this->province}";
     }
+
+    public function typeIcon(): string
+    {
+        $type = (string) $this->vehicle_type;
+
+        return match (true) {
+            str_starts_with($type, 'รถจักรยานยนต์') => 'cb-icon-moto',
+            str_starts_with($type, 'รถบรรทุก') => 'bi-truck',
+            str_starts_with($type, 'รถโดยสาร') => 'bi-bus-front',
+            default => 'bi-car-front-fill',
+        };
+    }
 }

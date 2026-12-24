@@ -104,9 +104,6 @@
                 </thead>
                 <tbody>
                     @forelse ($inspections as $row)
-                        @php
-                            $isMoto = $row->vehicle && str_starts_with((string) $row->vehicle->vehicle_type, 'รถจักรยานยนต์');
-                        @endphp
                         <tr>
                             <td class="text-nowrap small text-muted">{{ $row->inspected_at->format('d/m/Y H:i') }}</td>
                             @if ($isSuperAdmin)
@@ -118,7 +115,7 @@
                             <td class="text-nowrap">
                                 <span class="cb-plate-chip">
                                     @if ($row->vehicle)
-                                        <i class="bi {{ $isMoto ? 'cb-icon-moto' : 'bi-car-front-fill' }} text-muted"></i>
+                                        <i class="bi {{ $row->vehicle->typeIcon() }} text-muted"></i>
                                     @endif
                                     {{ $row->vehicle?->plate_no ?? '-' }}
                                 </span>
@@ -149,14 +146,11 @@
 
         <div class="d-md-none">
             @forelse ($inspections as $row)
-                @php
-                    $isMoto = $row->vehicle && str_starts_with((string) $row->vehicle->vehicle_type, 'รถจักรยานยนต์');
-                @endphp
                 <a href="{{ route('inspections.show', $row) }}" class="cb-mobile-card cb-mobile-card-link">
                     <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
                         <span class="cb-plate-chip">
                             @if ($row->vehicle)
-                                <i class="bi {{ $isMoto ? 'cb-icon-moto' : 'bi-car-front-fill' }} text-muted"></i>
+                                <i class="bi {{ $row->vehicle->typeIcon() }} text-muted"></i>
                             @endif
                             {{ $row->vehicle?->plate_no ?? '-' }}
                         </span>

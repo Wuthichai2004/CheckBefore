@@ -1,6 +1,6 @@
 @props(['inspection'])
 
-@if ($inspection->fail_count === 0)
+@if ($inspection->isPassed())
     <span class="badge rounded-pill bg-success-subtle text-success px-3 py-1 fw-semibold">
         <i class="bi bi-check-circle-fill me-1"></i>ผ่านทุกข้อ
     </span>

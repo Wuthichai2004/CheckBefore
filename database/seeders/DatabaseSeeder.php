@@ -19,7 +19,7 @@ class DatabaseSeeder extends Seeder
 
         $password = Hash::make('password');
 
-        $superAdmin = $this->seedUser('superadmin', [
+        $this->seedUser('superadmin', [
             'name' => 'ผู้ดูแลระบบหลัก',
             'password' => $password,
             'is_active' => true,
@@ -122,14 +122,14 @@ class DatabaseSeeder extends Seeder
         $branchA1->forms()->syncWithoutDetaching([$centralCarForm->id, $centralMotoForm->id, $schoolAForm->id]);
         $branchA2->forms()->syncWithoutDetaching([$centralCarForm->id, $centralMotoForm->id]);
 
-        $schoolAdminA = $this->seedUser('school1', [
+        $this->seedUser('school1', [
             'school_id' => $schoolA->id,
             'name' => 'ผู้ดูแลโรงเรียนปลอดภัย',
             'password' => $password,
             'is_active' => true,
         ], 'school-admin');
 
-        $branchAdminA1 = $this->seedUser('branch1', [
+        $this->seedUser('branch1', [
             'school_id' => $schoolA->id,
             'branch_id' => $branchA1->id,
             'name' => 'หัวหน้าสาขาลาดพร้าว',
@@ -216,14 +216,14 @@ class DatabaseSeeder extends Seeder
 
         $branchB1->forms()->syncWithoutDetaching([$centralCarForm->id, $centralMotoForm->id]);
 
-        $schoolAdminB = $this->seedUser('school2', [
+        $this->seedUser('school2', [
             'school_id' => $schoolB->id,
             'name' => 'ผู้ดูแลโรงเรียนก้าวหน้า',
             'password' => $password,
             'is_active' => true,
         ], 'school-admin');
 
-        $branchAdminB1 = $this->seedUser('branch2', [
+        $this->seedUser('branch2', [
             'school_id' => $schoolB->id,
             'branch_id' => $branchB1->id,
             'name' => 'หัวหน้าสาขาเชียงใหม่',
@@ -231,7 +231,7 @@ class DatabaseSeeder extends Seeder
             'is_active' => true,
         ], 'branch-admin');
 
-        $inspectorB1 = $this->seedUser('inspector2', [
+        $this->seedUser('inspector2', [
             'school_id' => $schoolB->id,
             'branch_id' => $branchB1->id,
             'name' => 'ครูวิชัย มั่นคง',
