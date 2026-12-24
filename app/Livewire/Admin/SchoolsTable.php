@@ -3,6 +3,7 @@
 namespace App\Livewire\Admin;
 
 use App\Models\School;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -12,6 +13,7 @@ class SchoolsTable extends Component
 
     public string $search = '';
     public bool $showModal = false;
+    #[Locked]
     public ?int $editingId = null;
     public string $name = '';
     public bool $is_active = true;

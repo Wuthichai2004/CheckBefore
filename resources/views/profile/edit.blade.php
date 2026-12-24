@@ -24,31 +24,43 @@
                         @csrf
                         @method('PUT')
 
-                        <div class="mb-3">
-                            <label for="current_password" class="form-label small fw-semibold">รหัสผ่านปัจจุบัน</label>
-                            <input id="current_password" name="current_password" type="password"
-                                   class="form-control @error('current_password') is-invalid @enderror" autocomplete="current-password" required>
+                        <div class="mb-3" x-data="{ show: false }">
+                            <label for="current_password" class="form-label small fw-semibold">รหัสผ่านปัจจุบัน <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <input id="current_password" name="current_password" :type="show ? 'text' : 'password'"
+                                       class="form-control @error('current_password') is-invalid @enderror" autocomplete="current-password" required>
+                                <button class="btn btn-light" type="button" @click="show = !show" tabindex="-1" aria-label="แสดง/ซ่อนรหัสผ่านปัจจุบัน">
+                                    <i class="bi" :class="show ? 'bi-eye-slash' : 'bi-eye'"></i>
+                                </button>
+                            </div>
                             @error('current_password')
                                 <div class="invalid-feedback d-block small">{{ $message }}</div>
                             @enderror
                         </div>
 
-                        <div class="mb-3">
-                            <label for="password" class="form-label small fw-semibold">รหัสผ่านใหม่</label>
-                            <input id="password" name="password" type="password"
-                                   class="form-control @error('password') is-invalid @enderror" autocomplete="new-password" required>
+                        <div class="mb-3" x-data="{ show: false }">
+                            <label for="password" class="form-label small fw-semibold">รหัสผ่านใหม่ <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <input id="password" name="password" :type="show ? 'text' : 'password'"
+                                       class="form-control @error('password') is-invalid @enderror" autocomplete="new-password" required>
+                                <button class="btn btn-light" type="button" @click="show = !show" tabindex="-1" aria-label="แสดง/ซ่อนรหัสผ่านใหม่">
+                                    <i class="bi" :class="show ? 'bi-eye-slash' : 'bi-eye'"></i>
+                                </button>
+                            </div>
                             @error('password')
                                 <div class="invalid-feedback d-block small">{{ $message }}</div>
                             @enderror
                         </div>
 
-                        <div class="mb-4">
-                            <label for="password_confirmation" class="form-label small fw-semibold">ยืนยันรหัสผ่านใหม่</label>
-                            <input id="password_confirmation" name="password_confirmation" type="password"
-                                   class="form-control @error('password_confirmation') is-invalid @enderror" autocomplete="new-password" required>
-                            @error('password_confirmation')
-                                <div class="invalid-feedback d-block small">{{ $message }}</div>
-                            @enderror
+                        <div class="mb-4" x-data="{ show: false }">
+                            <label for="password_confirmation" class="form-label small fw-semibold">ยืนยันรหัสผ่านใหม่ <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <input id="password_confirmation" name="password_confirmation" :type="show ? 'text' : 'password'"
+                                       class="form-control @error('password') is-invalid @enderror" autocomplete="new-password" required>
+                                <button class="btn btn-light" type="button" @click="show = !show" tabindex="-1" aria-label="แสดง/ซ่อนยืนยันรหัสผ่านใหม่">
+                                    <i class="bi" :class="show ? 'bi-eye-slash' : 'bi-eye'"></i>
+                                </button>
+                            </div>
                         </div>
 
                         <button type="submit" class="btn btn-primary btn-touch px-4">

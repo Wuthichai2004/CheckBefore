@@ -4,6 +4,7 @@ namespace App\Livewire\School;
 
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
@@ -13,6 +14,7 @@ class SchoolSettings extends Component
 
     public string $name = '';
     public $logo = null;
+    #[Locked]
     public ?string $currentLogo = null;
 
     public function mount(): void

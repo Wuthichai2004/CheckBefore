@@ -20,9 +20,16 @@ class ProfileController extends Controller
         $validated = $request->validate([
             'current_password' => ['required', 'string', 'current_password'],
             'password' => ['required', 'string', Password::defaults(), 'confirmed'],
-        ], [], [
+        ], [
+            'current_password.required' => 'กรุณากรอกรหัสผ่านปัจจุบัน',
+            'current_password.current_password' => 'รหัสผ่านปัจจุบันไม่ถูกต้อง',
+            'password.required' => 'กรุณากรอกรหัสผ่านใหม่',
+            'password.min' => 'รหัสผ่านใหม่ต้องมีอย่างน้อย :min ตัวอักษร',
+            'password.confirmed' => 'ยืนยันรหัสผ่านใหม่ไม่ตรงกับรหัสผ่านใหม่',
+        ], [
             'current_password' => 'รหัสผ่านปัจจุบัน',
             'password' => 'รหัสผ่านใหม่',
+            'password_confirmation' => 'ยืนยันรหัสผ่านใหม่',
         ]);
 
         $request->user()->update([

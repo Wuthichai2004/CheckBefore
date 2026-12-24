@@ -5,6 +5,7 @@ namespace App\Livewire\Branch;
 use App\Models\Vehicle;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -15,6 +16,7 @@ class VehicleManager extends Component
     public string $search = '';
     public string $filterType = '';
     public bool $showModal = false;
+    #[Locked]
     public ?int $editingId = null;
     public string $plate_no = '';
     public string $province = 'กรุงเทพมหานคร';

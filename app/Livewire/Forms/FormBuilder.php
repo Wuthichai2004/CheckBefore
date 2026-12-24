@@ -7,6 +7,7 @@ use App\Services\FormBuilderService;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
@@ -14,6 +15,7 @@ class FormBuilder extends Component
 {
     use WithFileUploads;
 
+    #[Locked]
     public ?Form $formModel = null;
     public string $name = '';
     public string $vehicle_type = '';

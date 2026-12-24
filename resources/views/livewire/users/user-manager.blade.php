@@ -178,13 +178,28 @@
                         รหัสผ่าน @if (! $editingId)<span class="text-danger">*</span>@endif
                     </label>
                     <div class="input-group">
-                        <input id="userPassword" wire:model="password" :type="show ? 'text' : 'password'" class="form-control @error('password') is-invalid @enderror"
+                        <input id="userPassword" wire:model="password" :type="show ? 'text' : 'password'" autocomplete="new-password"
+                               class="form-control @error('password') is-invalid @enderror"
                                @if ($editingId) placeholder="เว้นว่างไว้หากไม่ต้องการเปลี่ยน" @endif {{ $editingId ? '' : 'required' }}>
                         <button class="btn btn-light" type="button" @click="show = !show" tabindex="-1" aria-label="แสดง/ซ่อนรหัสผ่าน">
                             <i class="bi" :class="show ? 'bi-eye-slash' : 'bi-eye'"></i>
                         </button>
                     </div>
                     @error('password')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
+                </div>
+
+                <div class="mb-3" x-data="{ show: false }">
+                    <label for="userPasswordConfirmation" class="form-label fw-semibold">
+                        ยืนยันรหัสผ่าน @if (! $editingId)<span class="text-danger">*</span>@endif
+                    </label>
+                    <div class="input-group">
+                        <input id="userPasswordConfirmation" wire:model="password_confirmation" :type="show ? 'text' : 'password'" autocomplete="new-password"
+                               class="form-control @error('password') is-invalid @enderror"
+                               @if ($editingId) placeholder="กรอกอีกครั้งเมื่อเปลี่ยนรหัสผ่าน" @endif {{ $editingId ? '' : 'required' }}>
+                        <button class="btn btn-light" type="button" @click="show = !show" tabindex="-1" aria-label="แสดง/ซ่อนยืนยันรหัสผ่าน">
+                            <i class="bi" :class="show ? 'bi-eye-slash' : 'bi-eye'"></i>
+                        </button>
+                    </div>
                 </div>
 
                 <div class="form-check form-switch">

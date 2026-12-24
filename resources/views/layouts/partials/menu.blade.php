@@ -12,6 +12,7 @@
     {!! $link('admin.schools', 'bi-building', 'โรงเรียน') !!}
     {!! $link('users.index', 'bi-person-badge', 'บัญชี School Admin') !!}
     {!! $link('forms.index', 'bi-ui-checks', 'แบบฟอร์มกลาง', 'forms.*') !!}
+    {!! $link('inspections.index', 'bi-clock-history', 'ประวัติการตรวจ', 'inspections.*') !!}
 @endrole
 
 @role('school-admin')

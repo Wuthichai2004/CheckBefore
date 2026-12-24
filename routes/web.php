@@ -26,11 +26,11 @@ Route::get('/', function () {
         : redirect()->route('login');
 });
 
-Route::get('media/{path}', StorageFileController::class)
-    ->where('path', '(school-logos|form-items|inspection-photos)/[A-Za-z0-9._-]+')
-    ->name('media.show');
-
 Route::middleware(['auth', 'active'])->group(function () {
+    Route::get('media/{path}', StorageFileController::class)
+        ->where('path', '(school-logos|form-items|inspection-photos)/[A-Za-z0-9._-]+')
+        ->name('media.show');
+
     Route::get('dashboard', DashboardController::class)->name('dashboard');
 
     Route::get('profile', [ProfileController::class, 'edit'])
@@ -86,7 +86,7 @@ Route::middleware(['auth', 'active'])->group(function () {
     });
 
     Route::get('inspections', [InspectionController::class, 'index'])
-        ->middleware('role:school-admin|branch-admin|inspector')
+        ->middleware('role:super-admin|school-admin|branch-admin|inspector')
         ->name('inspections.index');
     Route::get('inspections/{inspection}', [InspectionController::class, 'show'])
         ->middleware('permission:inspections.view')

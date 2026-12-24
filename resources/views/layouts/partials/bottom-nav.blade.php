@@ -12,6 +12,9 @@
         <a href="{{ route('forms.index') }}" class="cb-bottom-nav-item {{ request()->routeIs('forms.*') ? 'active' : '' }}">
             <i class="bi bi-ui-checks"></i><span>ฟอร์มกลาง</span>
         </a>
+        <a href="{{ route('inspections.index') }}" class="cb-bottom-nav-item {{ request()->routeIs('inspections.*') ? 'active' : '' }}">
+            <i class="bi bi-clock-history"></i><span>ประวัติ</span>
+        </a>
     @endrole
 
     @role('school-admin')

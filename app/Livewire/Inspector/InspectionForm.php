@@ -8,6 +8,7 @@ use App\Services\InspectionRecorder;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
@@ -15,6 +16,7 @@ class InspectionForm extends Component
 {
     use WithFileUploads;
 
+    #[Locked]
     public Form $form;
     public ?int $vehicle_id = null;
     public bool $showAllVehicles = false;

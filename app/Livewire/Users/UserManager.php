@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -21,10 +22,12 @@ class UserManager extends Component
     public string $filterScopeId = '';
 
     public bool $showModal = false;
+    #[Locked]
     public ?int $editingId = null;
     public string $name = '';
     public string $username = '';
     public string $password = '';
+    public string $password_confirmation = '';
     public ?int $school_id = null;
     public ?int $branch_id = null;
     public bool $is_active = true;
@@ -64,6 +67,7 @@ class UserManager extends Component
         $this->name = '';
         $this->username = '';
         $this->password = '';
+        $this->password_confirmation = '';
         $this->school_id = Auth::user()->school_id;
         $this->branch_id = Auth::user()->branch_id;
         $this->is_active = true;
@@ -78,6 +82,7 @@ class UserManager extends Component
         $this->name = $user->name;
         $this->username = $user->username;
         $this->password = '';
+        $this->password_confirmation = '';
         $this->school_id = $user->school_id;
         $this->branch_id = $user->branch_id;
         $this->is_active = $user->is_active;
@@ -89,10 +94,14 @@ class UserManager extends Component
         $this->username = Str::lower(trim($this->username));
         $role = $this->targetRole();
 
+        $requirePassword = ! $this->editingId || $this->password !== '' || $this->password_confirmation !== '';
+
         $rules = [
             'name' => ['required', 'string', 'max:255'],
             'username' => ['required', 'string', 'max:60', 'alpha_dash', Rule::unique('users', 'username')->ignore($this->editingId)],
-            'password' => $this->editingId ? ['nullable', 'string', Password::defaults()] : ['required', 'string', Password::defaults()],
+            'password' => $requirePassword
+                ? ['required', 'string', Password::defaults(), 'confirmed']
+                : ['nullable'],
             'is_active' => ['boolean'],
         ];
 
@@ -105,10 +114,15 @@ class UserManager extends Component
             ];
         }
 
-        $this->validate($rules, [], [
+        $this->validate($rules, [
+            'password.required' => 'กรุณากรอกรหัสผ่าน',
+            'password.min' => 'รหัสผ่านต้องมีอย่างน้อย :min ตัวอักษร',
+            'password.confirmed' => 'ยืนยันรหัสผ่านไม่ตรงกับรหัสผ่าน',
+        ], [
             'name' => 'ชื่อ-นามสกุล',
             'username' => 'ชื่อผู้ใช้',
             'password' => 'รหัสผ่าน',
+            'password_confirmation' => 'ยืนยันรหัสผ่าน',
             'school_id' => 'โรงเรียน',
             'branch_id' => 'สาขา',
         ]);

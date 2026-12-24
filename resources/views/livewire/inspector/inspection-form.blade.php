@@ -18,7 +18,7 @@
         </div>
     @endif
 
-    <form wire:submit="submit">
+    <form wire:submit="submit" novalidate>
         <div class="card mb-3">
             <div class="card-header bg-white py-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
                 <span class="cb-step-pill"><i class="bi bi-1-circle-fill"></i> ข้อมูลรถและเลขไมล์</span>

@@ -15,7 +15,9 @@ use App\Livewire\School\SchoolSettings;
 use App\Livewire\Users\UserManager;
 use App\Models\Branch;
 use App\Models\Form;
+use App\Models\FormItem;
 use App\Models\Inspection;
+use App\Models\InspectionAnswer;
 use App\Models\School;
 use App\Models\User;
 use App\Models\Vehicle;
@@ -23,6 +25,7 @@ use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Livewire\Features\SupportLockedProperties\CannotUpdateLockedPropertyException;
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -186,6 +189,10 @@ class CheckBeforeTest extends TestCase
             ->set('name', 'แอดมินโรงเรียนทดสอบ')
             ->set('username', 'school_new')
             ->set('password', 'password123')
+            ->set('password_confirmation', 'mismatch999')
+            ->call('save')
+            ->assertHasErrors('password')
+            ->set('password_confirmation', 'password123')
             ->call('save')
             ->assertHasNoErrors();
 
@@ -236,6 +243,7 @@ class CheckBeforeTest extends TestCase
             ->set('name', 'หัวหน้าสาขาใหม่')
             ->set('username', 'branch_new')
             ->set('password', 'password123')
+            ->set('password_confirmation', 'password123')
             ->call('save')
             ->assertHasNoErrors();
 
@@ -258,6 +266,7 @@ class CheckBeforeTest extends TestCase
             ->set('name', 'ครูผู้ตรวจใหม่')
             ->set('username', 'inspector_new')
             ->set('password', 'password123')
+            ->set('password_confirmation', 'password123')
             ->call('save')
             ->assertHasNoErrors();
 
@@ -562,33 +571,99 @@ class CheckBeforeTest extends TestCase
         $this->assertNull($schoolAdmin1->school->fresh()->logoUrl());
     }
 
-    public function test_uploaded_storage_images_are_served_without_symlink_and_block_unsafe_paths(): void
+    public function test_uploaded_storage_images_enforce_auth_tenant_isolation_and_block_unsafe_paths(): void
     {
         Storage::fake('public');
 
         $pngBytes = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=');
 
-        Storage::disk('public')->put('school-logos/test-logo.png', $pngBytes);
-        Storage::disk('public')->put('form-items/test-item.png', $pngBytes);
-        Storage::disk('public')->put('inspection-photos/test-photo.png', $pngBytes);
+        $superAdmin = User::where('username', 'superadmin')->firstOrFail();
+        $schoolAdmin1 = User::where('username', 'school1')->firstOrFail();
+        $inspector1 = User::where('username', 'inspector1')->firstOrFail();
+        $schoolAdmin2 = User::where('username', 'school2')->firstOrFail();
+        $inspector2 = User::where('username', 'inspector2')->firstOrFail();
+
+        $schoolAdmin1->school->update(['logo_path' => 'school-logos/school1.png']);
+        Storage::disk('public')->put('school-logos/school1.png', $pngBytes);
+
+        $centralForm = Form::withoutGlobalScopes()->whereNull('school_id')->firstOrFail();
+        $centralItem = FormItem::whereHas('category', fn ($q) => $q->where('form_id', $centralForm->id))->firstOrFail();
+        $centralItem->update(['image_path' => 'form-items/central-item.png']);
+        Storage::disk('public')->put('form-items/central-item.png', $pngBytes);
+
+        $school1Form = Form::withoutGlobalScopes()->where('school_id', $schoolAdmin1->school_id)->firstOrFail();
+        $school1Item = FormItem::whereHas('category', fn ($q) => $q->where('form_id', $school1Form->id))->firstOrFail();
+        $school1Item->update(['image_path' => 'form-items/school1-item.png']);
+        Storage::disk('public')->put('form-items/school1-item.png', $pngBytes);
+
+        $inspection1 = Inspection::withoutGlobalScopes()->where('school_id', $schoolAdmin1->school_id)->firstOrFail();
+        $answer1 = InspectionAnswer::where('inspection_id', $inspection1->id)->firstOrFail();
+        $answer1->update(['photo_path' => 'inspection-photos/insp1-photo.png']);
+        Storage::disk('public')->put('inspection-photos/insp1-photo.png', $pngBytes);
+
         Storage::disk('public')->put('school-logos/note.txt', 'plain text');
         Storage::disk('public')->put('private-folder/secret.png', $pngBytes);
 
-        $this->get('/media/school-logos/test-logo.png')
+        $this->get('/media/school-logos/school1.png')->assertRedirect(route('login'));
+
+        $this->actingAs($schoolAdmin1)
+            ->get('/media/school-logos/school1.png')
             ->assertOk()
             ->assertHeader('Content-Type', 'image/png');
 
-        $this->get('/media/form-items/test-item.png')
+        $this->actingAs($schoolAdmin2)
+            ->get('/media/school-logos/school1.png')
+            ->assertForbidden();
+
+        $this->actingAs($inspector2)
+            ->get('/media/form-items/central-item.png')
             ->assertOk()
             ->assertHeader('Content-Type', 'image/png');
 
-        $this->get('/media/inspection-photos/test-photo.png')
+        $this->actingAs($schoolAdmin1)
+            ->get('/media/form-items/school1-item.png')
+            ->assertOk();
+
+        $this->actingAs($schoolAdmin2)
+            ->get('/media/form-items/school1-item.png')
+            ->assertForbidden();
+
+        $this->actingAs($inspector1)
+            ->get('/media/inspection-photos/insp1-photo.png')
             ->assertOk()
             ->assertHeader('Content-Type', 'image/png');
 
-        $this->get('/media/school-logos/note.txt')->assertNotFound();
-        $this->get('/media/school-logos/missing.png')->assertNotFound();
-        $this->get('/media/private-folder/secret.png')->assertNotFound();
-        $this->get('/media/school-logos/..')->assertNotFound();
+        $this->actingAs($superAdmin)
+            ->get('/media/inspection-photos/insp1-photo.png')
+            ->assertOk();
+
+        $this->actingAs($inspector2)
+            ->get('/media/inspection-photos/insp1-photo.png')
+            ->assertForbidden();
+
+        $this->actingAs($superAdmin)->get('/media/school-logos/note.txt')->assertNotFound();
+        $this->actingAs($superAdmin)->get('/media/school-logos/missing.png')->assertNotFound();
+        $this->actingAs($superAdmin)->get('/media/private-folder/secret.png')->assertNotFound();
+        $this->actingAs($superAdmin)->get('/media/school-logos/..')->assertNotFound();
+    }
+
+    public function test_locked_livewire_properties_and_security_headers_are_enforced(): void
+    {
+        $response = $this->get(route('login'));
+
+        $response
+            ->assertOk()
+            ->assertHeader('X-Content-Type-Options', 'nosniff')
+            ->assertHeader('X-Frame-Options', 'SAMEORIGIN')
+            ->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
+            ->assertHeader('Permissions-Policy');
+
+        $superAdmin = User::where('username', 'superadmin')->firstOrFail();
+
+        $this->expectException(CannotUpdateLockedPropertyException::class);
+
+        Livewire::actingAs($superAdmin)
+            ->test(SchoolsTable::class)
+            ->set('editingId', 999);
     }
 }

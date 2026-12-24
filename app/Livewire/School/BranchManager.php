@@ -4,6 +4,7 @@ namespace App\Livewire\School;
 
 use App\Models\Branch;
 use Illuminate\Support\Facades\Auth;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -13,6 +14,7 @@ class BranchManager extends Component
 
     public string $search = '';
     public bool $showModal = false;
+    #[Locked]
     public ?int $editingId = null;
     public string $name = '';
     public string $address = '';
