@@ -57,10 +57,12 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-จากนั้นรัน Migration และ Seeder:
-```bash
-php artisan migrate --seed
-```
+จากนั้นนำเข้าฐานข้อมูล (เลือกวิธีใดวิธีหนึ่ง):
+- **วิธีที่ 1 (แนะนำ — Laravel Migration & Seeder):**
+  ```bash
+  php artisan migrate --seed
+  ```
+- **วิธีที่ 2 (นำเข้าผ่าน phpMyAdmin):** Import ไฟล์ `database/sql/check_before.sql` เข้าสู่ฐานข้อมูล `check_before`
 
 ### 4. เข้าใช้งาน
 - **ผ่าน XAMPP Apache:** `http://localhost/CheckBefore/public`
@@ -135,9 +137,14 @@ config/
 database/
 ├── migrations/
 │   └── 2026_12_14_100000_create_check_before_tables.php
-└── seeders/
-    ├── RolesAndPermissionsSeeder.php                # Spatie Roles & Permissions
-    └── DatabaseSeeder.php                           # ข้อมูลตัวอย่าง (รถยนต์ + รถจักรยานยนต์)
+├── seeders/
+│   ├── RolesAndPermissionsSeeder.php                # Spatie Roles & Permissions
+│   └── DatabaseSeeder.php                           # ข้อมูลตัวอย่าง (รถยนต์ + รถจักรยานยนต์)
+└── sql/
+    └── check_before.sql                             # ไฟล์ฐานข้อมูลตั้งต้นพร้อม Import ใน phpMyAdmin
+
+docs/
+└── CheckBefore_File_Guide.xlsx                      # ตารางอธิบายหน้าที่ของทุกไฟล์ในระบบ (Excel)
 
 public/
 ├── css/checkbefore.css                              # ธีมสีส้ม-เทาเข้ม และสไตล์มือถือ/พิมพ์
